@@ -168,9 +168,19 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
     return () => ctx.revert()
   }, [noAnimation])
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (email.trim()) { setSent(true); setEmail('') }
+    if (!email.trim()) return
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, type: 'subscribe' }),
+      })
+    } finally {
+      setSent(true)
+      setEmail('')
+    }
   }
 
   function handleQuickLink(action: string | null, e: React.MouseEvent) {
@@ -198,12 +208,12 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
           <div ref={leftColRef} className="flex flex-col gap-8">
             <div>
               <Image
-                src="/images/logo.png"
+                src="/images/bloomstack_logo.png"
                 alt="Bloom Stack"
                 width={480}
                 height={128}
                 className="w-auto object-contain"
-                style={{ height: '120px', mixBlendMode: 'screen' }}
+                style={{ height: '160px', mixBlendMode: 'screen' }}
               />
             </div>
 

@@ -150,13 +150,27 @@ function TextareaField({
 /* ── main component ── */
 export default function Contact() {
   const [sent, setSent] = useState(false)
+  const [loading, setLoading] = useState(false)
   const [formHovered, setFormHovered] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [company, setCompany] = useState('')
   const [message, setMessage] = useState('')
 
-  const handleSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true) }
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault()
+    setLoading(true)
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, company, message }),
+      })
+    } finally {
+      setLoading(false)
+      setSent(true)
+    }
+  }
 
   return (
     <section id="contact" className="max-w-[1180px] mx-auto px-5 sm:px-7 py-14 sm:py-20" style={{ scrollMarginTop: '80px' }}>
@@ -255,12 +269,13 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="mt-1 self-start px-7 py-[12px] rounded-[10px] text-sm font-semibold cursor-pointer border-0 transition-colors"
+                  disabled={loading}
+                  className="mt-1 self-start px-7 py-[12px] rounded-[10px] text-sm font-semibold cursor-pointer border-0 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                   style={{ background: 'rgba(255,255,255,0.1)', color: '#fff' }}
-                  onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = '#C5F23C'; (e.currentTarget as HTMLButtonElement).style.color = '#0b0b0b'; (e.currentTarget as HTMLButtonElement).style.borderColor = 'transparent' }}
-                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.color = '#fff'; (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(255,255,255,0.14)' }}
+                  onMouseEnter={e => { if (!loading) { (e.currentTarget as HTMLButtonElement).style.background = '#C5F23C'; (e.currentTarget as HTMLButtonElement).style.color = '#0b0b0b' } }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = 'rgba(255,255,255,0.1)'; (e.currentTarget as HTMLButtonElement).style.color = '#fff' }}
                 >
-                  Submit
+                  {loading ? 'Sending…' : 'Submit'}
                 </button>
               </form>
             )}

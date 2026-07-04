@@ -98,16 +98,17 @@ export default function Navbar({ onOpenAbout, onOpenProducts, onOpenFAQ }: {
           }}
         >
           {/* ── Logo ── */}
-          <Link href="/" className="flex items-center no-underline flex-none">
+          <Link href="/" className="flex items-center justify-center no-underline flex-none">
             <Image
-              src="/images/logo.png"
+              src="/images/bloomstack_logo.png"
               alt="Sandeep Nayak"
               width={480}
               height={128}
               className="w-auto object-contain"
               style={{
                 mixBlendMode: 'screen',
-                height: scrolled ? '70px' : '120px',
+                height: scrolled ? '70px' : '100px',
+                display: 'block',
                 transition: 'height 0.55s cubic-bezier(0.16,1,0.3,1)',
               }}
               priority

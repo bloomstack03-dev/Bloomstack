@@ -87,12 +87,12 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: '/images/fevicon.png', sizes: '32x32', type: 'image/png' },
-      { url: '/images/fevicon.png', sizes: '64x64', type: 'image/png' },
-      { url: '/images/fevicon.png', sizes: '192x192', type: 'image/png' },
+      { url: '/images/bloomstack_logo.png', sizes: '32x32', type: 'image/png' },
+      { url: '/images/bloomstack_logo.png', sizes: '64x64', type: 'image/png' },
+      { url: '/images/bloomstack_logo.png', sizes: '192x192', type: 'image/png' },
     ],
-    shortcut: '/images/fevicon.png',
-    apple: { url: '/images/fevicon.png', sizes: '180x180' },
+    shortcut: '/images/bloomstack_logo.png',
+    apple: { url: '/images/bloomstack_logo.png', sizes: '180x180' },
   },
 
   robots: {
@@ -127,8 +127,8 @@ const jsonLd = {
       logo: {
         '@type': 'ImageObject',
         '@id': `${SITE_URL}/#logo`,
-        url: `${SITE_URL}/images/fevicon.png`,
-        contentUrl: `${SITE_URL}/images/fevicon.png`,
+        url: `${SITE_URL}/images/bloomstack_logo.png`,
+        contentUrl: `${SITE_URL}/images/bloomstack_logo.png`,
         width: 512,
         height: 512,
         caption: 'Bloom Stack',
