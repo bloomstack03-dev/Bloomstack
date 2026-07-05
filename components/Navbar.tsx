@@ -12,7 +12,14 @@ export default function Navbar({ onOpenAbout, onOpenProducts, onOpenFAQ, onOpenO
   onOpenOfferings?: () => void
 }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const [hoveredItem, setHoveredItem] = useState<string | null>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const pathname = usePathname()
   const close = () => setMenuOpen(false)
 
@@ -40,31 +47,27 @@ export default function Navbar({ onOpenAbout, onOpenProducts, onOpenFAQ, onOpenO
           style={{
             height: '64px',
             padding: '0 10px 0 14px',
-            background: 'rgba(255,255,255,0.10)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
+            background: scrolled ? 'rgba(8,4,20,0.88)' : 'rgba(255,255,255,0.10)',
+            backdropFilter: 'blur(24px)',
+            WebkitBackdropFilter: 'blur(24px)',
             borderRadius: '9999px',
-            border: '1px solid rgba(255,255,255,0.18)',
-            boxShadow: '0 4px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.12)',
+            border: scrolled ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.18)',
+            boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.4)' : '0 4px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.12)',
+            transition: 'background 0.3s ease, box-shadow 0.3s ease, border 0.3s ease',
           }}
         >
 
           {/* ── Left: logo + name ── */}
-          <Link href="/" className="flex items-center gap-3 no-underline flex-none">
-            <div
-              className="w-[38px] h-[38px] rounded-[10px] flex items-center justify-center flex-none overflow-hidden"
-              style={{ background: 'rgba(255,255,255,0.15)', border: '1px solid rgba(255,255,255,0.2)' }}
-            >
-              <Image
-                src="/images/bloomstack_logo.png"
-                alt="Bloomstack"
-                width={38}
-                height={38}
-                className="w-full h-full object-contain"
-                style={{ mixBlendMode: 'screen' }}
-                priority
-              />
-            </div>
+          <Link href="/" className="flex items-center gap-1 no-underline flex-none">
+            <Image
+              src="/images/bloomstack_logo.png"
+              alt="Bloomstack"
+              width={480}
+              height={128}
+              className="w-auto object-contain"
+              style={{ mixBlendMode: 'screen', height: '48px', display: 'block' }}
+              priority
+            />
             <span className="hidden sm:block font-archivo font-black text-[15px] tracking-[1.5px] uppercase text-white">
               Bloomstack
             </span>
