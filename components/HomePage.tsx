@@ -17,25 +17,28 @@ import Footer        from '@/components/Footer'
 import { PROJECTS }  from '@/lib/projects'
 import PageCurtain   from '@/components/PageCurtain'
 import ScrollToTop   from '@/components/ScrollToTop'
-import AboutOverlay   from '@/components/AboutOverlay'
-import ProductsOverlay from '@/components/ProductsOverlay'
-import FAQOverlay     from '@/components/FAQOverlay'
+import AboutOverlay     from '@/components/AboutOverlay'
+import ProductsOverlay  from '@/components/ProductsOverlay'
+import FAQOverlay       from '@/components/FAQOverlay'
+import OfferingsOverlay from '@/components/OfferingsOverlay'
 import { TracingBeam } from '@/components/ui/tracing-beam'
 
-type Overlay = 'about' | 'products' | 'faq' | null
+type Overlay = 'about' | 'products' | 'faq' | 'offerings' | null
 
 function overlayFromPath(path: string): Overlay {
-  if (path === '/about')    return 'about'
-  if (path === '/products') return 'products'
-  if (path === '/faq')      return 'faq'
+  if (path === '/about')     return 'about'
+  if (path === '/products')  return 'products'
+  if (path === '/faq')       return 'faq'
+  if (path === '/offerings') return 'offerings'
   return null
 }
 
 export default function HomePage() {
   const [activeKey,    setActiveKey]    = useState<string | null>(null)
-  const [showAbout,    setShowAbout]    = useState(false)
-  const [showProducts, setShowProducts] = useState(false)
-  const [showFAQ,      setShowFAQ]      = useState(false)
+  const [showAbout,      setShowAbout]      = useState(false)
+  const [showProducts,   setShowProducts]   = useState(false)
+  const [showFAQ,        setShowFAQ]        = useState(false)
+  const [showOfferings,  setShowOfferings]  = useState(false)
 
   const activeProject = activeKey ? PROJECTS[activeKey] : null
 
@@ -46,6 +49,7 @@ export default function HomePage() {
       setShowAbout(overlay === 'about')
       setShowProducts(overlay === 'products')
       setShowFAQ(overlay === 'faq')
+      setShowOfferings(overlay === 'offerings')
       document.body.style.overflow = overlay ? 'hidden' : ''
     }
 
@@ -105,10 +109,21 @@ export default function HomePage() {
     window.history.pushState({}, '', '/')
   }
 
+  const openOfferings = () => {
+    setShowOfferings(true)
+    document.body.style.overflow = 'hidden'
+    window.history.pushState({}, '', '/offerings')
+  }
+  const closeOfferings = () => {
+    setShowOfferings(false)
+    document.body.style.overflow = ''
+    window.history.pushState({}, '', '/')
+  }
+
   return (
     <main>
       <PageCurtain />
-      <Navbar onOpenAbout={openAbout} onOpenProducts={openProducts} onOpenFAQ={openFAQ} />
+      <Navbar onOpenAbout={openAbout} onOpenProducts={openProducts} onOpenFAQ={openFAQ} onOpenOfferings={openOfferings} />
       <Hero />
       <TechStack />
       <Stats />
@@ -135,7 +150,7 @@ export default function HomePage() {
         <Footer onOpenAbout={openAbout} onOpenProducts={openProducts} onOpenFAQ={openFAQ} />
         <div className="flex items-center justify-between flex-wrap gap-4 px-5 sm:px-[clamp(20px,5vw,84px)] pb-10 pt-8 max-w-[1148px] mx-auto">
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
-            © {new Date().getFullYear()} Sandeep Nayak. All Rights Reserved.
+            © {new Date().getFullYear()} Bloomstack. All Rights Reserved.
           </span>
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
             Bhubaneswar, Odisha, India
@@ -145,9 +160,10 @@ export default function HomePage() {
       {activeProject && (
         <ProjectOverlay project={activeProject} onClose={closeProject} />
       )}
-      {showAbout    && <AboutOverlay    onClose={closeAbout}    />}
-      {showProducts && <ProductsOverlay onClose={closeProducts} />}
-      {showFAQ      && <FAQOverlay      onClose={closeFAQ}      />}
+      {showAbout      && <AboutOverlay     onClose={closeAbout}     />}
+      {showProducts   && <ProductsOverlay  onClose={closeProducts}  />}
+      {showFAQ        && <FAQOverlay       onClose={closeFAQ}       />}
+      {showOfferings  && <OfferingsOverlay onClose={closeOfferings} />}
       <ScrollToTop />
     </main>
   )

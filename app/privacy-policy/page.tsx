@@ -6,7 +6,7 @@ import Footer from '@/components/Footer'
 const SECTIONS = [
   {
     title: 'Introduction',
-    body: `Welcome to Sandeep Nayak ("we", "our", or "us"). We are a creative agency based in Bhubaneswar, Odisha, India, specialising in app development, web development, and UI/UX design. This Privacy & Cookie Policy explains how we collect, use, and protect information when you visit our website or engage with our services. By using our website, you agree to the practices described in this policy.`,
+    body: `Welcome to Bloomstack ("we", "our", or "us"). We are a creative agency based in Bhubaneswar, Odisha, India, specialising in app development, web development, and UI/UX design. This Privacy & Cookie Policy explains how we collect, use, and protect information when you visit our website or engage with our services. By using our website, you agree to the practices described in this policy.`,
   },
   {
     title: 'Information We Collect',
@@ -46,7 +46,7 @@ const SECTIONS = [
   },
   {
     title: 'Contact Us',
-    body: `If you have any questions, concerns, or requests relating to this Privacy & Cookie Policy, please get in touch:\n\n**Sandeep Nayak**\nBhubaneswar, Odisha, India\nPhone: +91 8456834944\nEmail: sandeepnayak1724@gmail.com`,
+    body: `If you have any questions, concerns, or requests relating to this Privacy & Cookie Policy, please get in touch:\n\n**Bloomstack**\nBhubaneswar, Odisha, India\nPhone: +91 8456834944\nEmail: sandeepnayak1724@gmail.com`,
   },
 ]
 
@@ -99,7 +99,7 @@ export default function PrivacyPolicy() {
             </svg>
           </span>
           <span className="font-archivo font-extrabold text-[17px] sm:text-[19px] text-lime">
-            Sandeep Nayak
+            Bloomstack
           </span>
         </Link>
 
@@ -185,7 +185,7 @@ export default function PrivacyPolicy() {
             Back to Home
           </Link>
           <span className="text-xs" style={{ color: 'var(--muted)' }}>
-            Sandeep Nayak © {new Date().getFullYear()}
+            Bloomstack © {new Date().getFullYear()}
           </span>
         </div>
       </div>
@@ -198,7 +198,7 @@ export default function PrivacyPolicy() {
         <Footer />
         <div className="flex items-center justify-between flex-wrap gap-4 px-5 sm:px-[clamp(20px,5vw,84px)] pb-10 pt-8 max-w-[1148px] mx-auto">
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
-            © {new Date().getFullYear()} Sandeep Nayak. All Rights Reserved.
+            © {new Date().getFullYear()} Bloomstack. All Rights Reserved.
           </span>
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
             Bhubaneswar, Odisha, India

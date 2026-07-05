@@ -261,7 +261,7 @@ export default function Contact() {
             ) : (
               <form onSubmit={handleSubmit} className="relative z-10 flex flex-col gap-5">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field label="Full name"     placeholder="Sandeep Nayak"       value={name}    onChange={setName} />
+                  <Field label="Full name"     placeholder="Your full name"       value={name}    onChange={setName} />
                   <Field label="Email address" placeholder="hello@example.com"   type="email" value={email}   onChange={setEmail} />
                 </div>
                 <Field label="Company" placeholder="Your company name" value={company} onChange={setCompany} />

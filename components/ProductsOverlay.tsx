@@ -79,6 +79,17 @@ const PRODUCTS: Product[] = [
     image: '/images/sjdecors.png',
     websiteUrl: 'https://www.sjdecors.in/',
   },
+  {
+    id: 'bouw',
+    name: 'Bouw',
+    category: 'Infrastructure · Engineering',
+    desc: 'Bouw provides Tunnel Design and Engineering Services for Highway, Railways, Metro and Infrastructure Projects. Working closely with direct clients, Government agencies, EPC contractors and support engineering consultancies as a trusted sub-consultant.',
+    tech: ['Web Design', 'Web Development', 'Brand Identity', 'UI/UX Design'],
+    accent: '#F59E0B',
+    link: '#',
+    image: '/images/bouw.png',
+    websiteUrl: 'https://bouw.co.in',
+  },
   /* ── Other shipped products (commented out) ── */
   // {
   //   id: 'fitsync',
@@ -276,7 +287,7 @@ export default function ProductsOverlay({ onClose }: Props) {
         <Footer noAnimation />
         <div className="flex items-center justify-between flex-wrap gap-4 px-5 sm:px-[clamp(20px,5vw,84px)] pb-10 pt-8 max-w-[1148px] mx-auto">
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
-            © {new Date().getFullYear()} Sandeep Nayak. All Rights Reserved.
+            © {new Date().getFullYear()} Bloomstack. All Rights Reserved.
           </span>
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
             Bhubaneswar, Odisha, India

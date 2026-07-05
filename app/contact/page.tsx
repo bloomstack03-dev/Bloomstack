@@ -194,7 +194,7 @@ export default function ContactPage() {
             </svg>
           </span>
           <span className="font-archivo font-extrabold text-[17px] sm:text-[19px] text-lime">
-            Sandeep Nayak
+            Bloomstack
           </span>
         </Link>
         <Link
@@ -372,7 +372,7 @@ export default function ContactPage() {
         <Footer />
         <div className="flex items-center justify-between flex-wrap gap-4 px-5 sm:px-[clamp(20px,5vw,84px)] pb-10 pt-8 max-w-[1148px] mx-auto">
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
-            © {new Date().getFullYear()} Sandeep Nayak. All Rights Reserved.
+            © {new Date().getFullYear()} Bloomstack. All Rights Reserved.
           </span>
           <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
             Bhubaneswar, Odisha, India

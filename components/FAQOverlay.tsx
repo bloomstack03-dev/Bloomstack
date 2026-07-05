@@ -312,7 +312,7 @@ export default function FAQOverlay({ onClose }: Props) {
         style={{ borderTop: '1px solid var(--border)', paddingTop: '24px' }}
       >
         <span className="text-xs tracking-[2px] uppercase text-muted font-mono">
-          Sandeep Nayak — FAQ
+          Bloomstack — FAQ
         </span>
         <button
           onClick={handleClose}

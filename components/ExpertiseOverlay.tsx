@@ -342,7 +342,7 @@ export default function ExpertiseOverlay({ expertiseKey, onClose }: Props) {
           transition={{ duration: 0.5, delay: 1.1 }}
         >
           <span className="text-xs tracking-[2px] uppercase text-muted font-mono">
-            Sandeep Nayak — {item.category}
+            Bloomstack — {item.category}
           </span>
           <button
             onClick={handleClose}
