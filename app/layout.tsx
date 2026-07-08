@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Archivo, Inter, Roboto_Mono } from 'next/font/google'
+import { Archivo, Inter, Roboto_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import ScrollProgress from '@/components/ScrollProgress'
 import { StickyBanner } from '@/components/ui/sticky-banner'
@@ -21,6 +21,13 @@ const robotoMono = Roboto_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
   variable: '--font-roboto-mono',
+})
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-instrument',
 })
 
 const SITE_URL = 'https://bloomstack.in'
@@ -326,7 +333,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${archivo.variable} ${inter.variable} ${robotoMono.variable} font-inter`}>
+      <body className={`${archivo.variable} ${inter.variable} ${robotoMono.variable} ${instrumentSerif.variable} font-inter`}>
         <StickyBanner className="bg-gradient-to-r from-[#7c3aed] to-[#5b21b6]">
           <p className="text-white text-xs sm:text-sm font-medium drop-shadow-md">
             🚀 We&apos;re now accepting new projects for Q3 2025.{' '}

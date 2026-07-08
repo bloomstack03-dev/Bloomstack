@@ -107,23 +107,30 @@ export default function Hero() {
 
         {/* Heading */}
         <motion.h1
-          className="font-archivo font-black leading-[1.07] tracking-tight mx-auto m-0"
-          style={{ fontSize: 'clamp(36px, 6.2vw, 80px)', maxWidth: '820px', color: '#0f0a1e' }}
+          className="mx-auto m-0"
+          style={{
+            fontFamily: 'var(--font-instrument), Georgia, serif',
+            fontWeight: 400,
+            fontSize: 'clamp(40px, 6.8vw, 86px)',
+            lineHeight: 1.08,
+            maxWidth: '860px',
+            color: '#0f0a1e',
+          }}
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          Your brand deserves<br />
-          a website that{' '}
+          Your brand deserves a website<br />
+          that{' '}
           <span
-            className="italic relative inline-block"
+            className="italic"
             style={{
               background: 'linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}
           >
-            converts
+            truly converts
           </span>
         </motion.h1>
 
