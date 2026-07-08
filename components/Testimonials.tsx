@@ -94,6 +94,12 @@ export default function Testimonials() {
         padding: 'clamp(72px, 10vw, 120px) 16px',
       }}
     >
+      {/* Top fade — blends with the section above */}
+      <div
+        className="absolute top-0 left-0 right-0 pointer-events-none z-10"
+        style={{ height: '120px', background: 'linear-gradient(to bottom, #18181f 0%, transparent 100%)' }}
+      />
+
       {/* Central radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
