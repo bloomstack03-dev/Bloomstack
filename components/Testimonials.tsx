@@ -171,11 +171,11 @@ export default function Testimonials() {
             {/* Ghost cards stacking behind */}
             <div
               className="absolute inset-x-3 rounded-[18px]"
-              style={{ top: '10px', bottom: '-10px', background: 'rgba(255,255,255,0.45)', zIndex: 1 }}
+              style={{ top: '10px', bottom: '-10px', background: 'rgba(255,255,255,0.09)', backdropFilter: 'blur(12px)', border: '1px solid rgba(255,255,255,0.14)', zIndex: 1 }}
             />
             <div
               className="absolute inset-x-6 rounded-[18px]"
-              style={{ top: '20px', bottom: '-20px', background: 'rgba(255,255,255,0.25)', zIndex: 0 }}
+              style={{ top: '20px', bottom: '-20px', background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(8px)', border: '1px solid rgba(255,255,255,0.09)', zIndex: 0 }}
             />
 
             {/* Active card — clipped so slide animation doesn't overflow */}
@@ -190,16 +190,22 @@ export default function Testimonials() {
                   exit="exit"
                   transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                   className="rounded-[18px] text-left"
-                  style={{ background: 'rgba(255,255,255,0.97)', padding: 'clamp(24px, 4vw, 40px)' }}
+                  style={{
+                    background: 'rgba(255,255,255,0.08)',
+                    backdropFilter: 'blur(28px)',
+                    WebkitBackdropFilter: 'blur(28px)',
+                    border: '1px solid rgba(255,255,255,0.18)',
+                    padding: 'clamp(24px, 4vw, 40px)',
+                  }}
                 >
                   <p
                     className="m-0 leading-[1.72] font-medium"
-                    style={{ color: '#1a1a2e', fontSize: 'clamp(14px, 1.6vw, 16px)' }}
+                    style={{ color: 'rgba(255,255,255,0.88)', fontSize: 'clamp(14px, 1.6vw, 16px)' }}
                   >
                     &ldquo;{TESTIMONIALS[current].quote}&rdquo;
                   </p>
 
-                  <div className="flex items-center gap-3 mt-6 pt-5" style={{ borderTop: '1px solid #f0f0f4' }}>
+                  <div className="flex items-center gap-3 mt-6 pt-5" style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}>
                     <div
                       className="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold flex-none"
                       style={{ background: TESTIMONIALS[current].color }}
@@ -207,8 +213,8 @@ export default function Testimonials() {
                       {TESTIMONIALS[current].initials}
                     </div>
                     <div>
-                      <div className="font-bold text-sm" style={{ color: '#0f0f1a' }}>{TESTIMONIALS[current].name}</div>
-                      <div className="text-xs mt-[2px]" style={{ color: '#9ca3af' }}>{TESTIMONIALS[current].role}</div>
+                      <div className="font-bold text-sm" style={{ color: 'rgba(255,255,255,0.9)' }}>{TESTIMONIALS[current].name}</div>
+                      <div className="text-xs mt-[2px]" style={{ color: 'rgba(255,255,255,0.45)' }}>{TESTIMONIALS[current].role}</div>
                     </div>
                   </div>
                 </motion.div>
