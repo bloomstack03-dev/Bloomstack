@@ -213,7 +213,7 @@ export default function Hero() {
       {/* ── Fan cards at bottom ── */}
       <div
         className="relative w-full flex items-end justify-center"
-        style={{ height: 'clamp(220px, 30vw, 340px)', marginTop: '-10px' }}
+        style={{ height: 'clamp(220px, 30vw, 340px)', marginTop: '-10px', paddingBottom: '60px' }}
       >
         {CARDS.map((card, i) => {
           const isCenter = i === 1
@@ -287,6 +287,16 @@ export default function Hero() {
           )
         })}
       </div>
+
+      {/* ── Bottom gradient — blends hero into dark section below ── */}
+      <div
+        className="absolute bottom-0 left-0 right-0 pointer-events-none"
+        style={{
+          height: '180px',
+          background: 'linear-gradient(to bottom, transparent 0%, rgba(24,24,31,0.55) 60%, #18181f 100%)',
+          zIndex: 20,
+        }}
+      />
     </section>
   )
 }
