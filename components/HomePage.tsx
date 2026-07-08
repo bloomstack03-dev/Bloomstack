@@ -1,6 +1,8 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Navbar        from '@/components/Navbar'
 import Hero          from '@/components/Hero'
 import Stats         from '@/components/Stats'
@@ -34,6 +36,7 @@ function overlayFromPath(path: string): Overlay {
 }
 
 export default function HomePage() {
+  const footerRef = useRef<HTMLDivElement>(null)
   const [activeKey,    setActiveKey]    = useState<string | null>(null)
   const [showAbout,      setShowAbout]      = useState(false)
   const [showProducts,   setShowProducts]   = useState(false)
@@ -70,6 +73,30 @@ export default function HomePage() {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
+  }, [])
+
+  /* ── GSAP footer scale-in ── */
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger)
+    const el = footerRef.current
+    if (!el) return
+
+    gsap.fromTo(el,
+      { scale: 0.84, opacity: 0, y: 60, borderRadius: '32px' },
+      {
+        scale: 1, opacity: 1, y: 0, borderRadius: '0px',
+        duration: 1.2,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          end: 'top 30%',
+          scrub: false,
+        },
+      }
+    )
+
+    return () => { ScrollTrigger.getAll().forEach(t => t.kill()) }
   }, [])
 
   /* ── helpers ── */
@@ -136,15 +163,13 @@ export default function HomePage() {
       <Contact />
       <Testimonials />
       {/* <GlobalReach /> */}
-      <motion.div
-        initial={{ y: 100, scale: 0.94, opacity: 0 }}
-        whileInView={{ y: 0, scale: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.05 }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+      <div
+        ref={footerRef}
         style={{
           background: '#000000',
           paddingTop: '80px',
-          transformOrigin: 'bottom center',
+          transformOrigin: 'center bottom',
+          overflow: 'hidden',
         }}
       >
         <Footer onOpenAbout={openAbout} onOpenProducts={openProducts} onOpenFAQ={openFAQ} />
@@ -156,7 +181,7 @@ export default function HomePage() {
             Bhubaneswar, Odisha, India
           </span>
         </div>
-      </motion.div>
+      </div>
       {activeProject && (
         <ProjectOverlay project={activeProject} onClose={closeProject} />
       )}
