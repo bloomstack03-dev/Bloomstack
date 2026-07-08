@@ -36,88 +36,84 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: 'Bloom Stack | App Development, Web Development & AI Solutions',
-    template: '%s | Bloom Stack',
+    default: 'Bloomstack | Web Design & Development Agency — India',
+    template: '%s | Bloomstack',
   },
   description:
-    'Bloom Stack is a full-service digital agency in Bhubaneswar, India. We build high-performance mobile apps, modern websites, SaaS platforms, and AI-powered solutions for startups and businesses worldwide.',
+    'Bloomstack is a web design and development agency based in Bhubaneswar, India. We build stunning websites, portfolios, e-commerce stores, and mobile apps for startups and businesses worldwide.',
   keywords: [
-    'app development company India',
-    'web development agency Bhubaneswar',
-    'mobile app development',
-    'AI solutions for businesses',
-    'React Next.js development',
-    'UI UX design agency',
-    'SaaS development India',
-    'startup software agency',
-    'Flutter app development',
-    'full stack development company',
-    'Bloom Stack',
-    'software agency Odisha',
-    'hire app developers India',
-    'custom web application development',
-    'AI automation services',
+    'Bloomstack',
+    'Bloomstack web agency',
+    'Bloomstack India',
+    'web development agency India',
+    'web design agency Bhubaneswar',
+    'website development Odisha',
+    'e-commerce website development',
+    'photography website design',
+    'restaurant website design India',
+    'interior design website',
+    'Next.js web development',
+    'React web development agency',
+    'mobile app development India',
+    'UI UX design agency India',
+    'startup website development',
+    'affordable web design India',
   ],
-  authors: [{ name: 'Bloom Stack', url: SITE_URL }],
-  creator: 'Bloom Stack',
-  publisher: 'Bloom Stack',
-  category: 'Technology',
+  authors:   [{ name: 'Bloomstack', url: SITE_URL }],
+  creator:   'Bloomstack',
+  publisher: 'Bloomstack',
+  category:  'Technology',
   alternates: { canonical: SITE_URL },
 
   openGraph: {
-    type: 'website',
-    url: SITE_URL,
-    siteName: 'Bloom Stack',
-    title: 'Bloom Stack | App Development, Web Development & AI Solutions',
+    type:     'website',
+    url:      SITE_URL,
+    siteName: 'Bloomstack',
+    title:    'Bloomstack | Web Design & Development Agency — India',
     description:
-      'Full-service digital agency building mobile apps, websites, and AI solutions for startups and businesses. Based in India, working worldwide.',
+      'Bloomstack builds stunning websites, e-commerce stores, portfolios, and mobile apps for businesses across India and worldwide.',
     locale: 'en_IN',
     images: [
       {
-        url: '/images/og-image.png',
-        width: 1200,
+        url:    '/images/og-image.png',
+        width:  1200,
         height: 630,
-        alt: 'Bloom Stack — App Development, Web Development & AI Solutions',
+        alt:    'Bloomstack — Web Design & Development Agency India',
       },
     ],
   },
 
   twitter: {
-    card: 'summary_large_image',
-    title: 'Bloom Stack | App Development, Web Development & AI Solutions',
-    description:
-      'Full-service digital agency building mobile apps, websites, and AI solutions for startups and businesses.',
-    images: ['/images/og-image.png'],
-    creator: '@bloomstack',
-    site: '@bloomstack',
+    card:        'summary_large_image',
+    title:       'Bloomstack | Web Design & Development Agency',
+    description: 'Bloomstack builds stunning websites, e-commerce stores, and apps for businesses across India and worldwide.',
+    images:      ['/images/og-image.png'],
+    creator:     '@bloomstack',
+    site:        '@bloomstack',
   },
 
   icons: {
     icon: [
-      { url: '/images/bloomstack_logo.png', sizes: '32x32', type: 'image/png' },
-      { url: '/images/bloomstack_logo.png', sizes: '64x64', type: 'image/png' },
+      { url: '/images/bloomstack_logo.png', sizes: '32x32',  type: 'image/png' },
+      { url: '/images/bloomstack_logo.png', sizes: '64x64',  type: 'image/png' },
       { url: '/images/bloomstack_logo.png', sizes: '192x192', type: 'image/png' },
     ],
     shortcut: '/images/bloomstack_logo.png',
-    apple: { url: '/images/bloomstack_logo.png', sizes: '180x180' },
+    apple:    { url: '/images/bloomstack_logo.png', sizes: '180x180' },
   },
 
   robots: {
-    index: true,
+    index:  true,
     follow: true,
     nocache: false,
     googleBot: {
-      index: true,
-      follow: true,
-      noimageindex: false,
+      index:            true,
+      follow:           true,
+      noimageindex:     false,
       'max-video-preview': -1,
       'max-image-preview': 'large',
-      'max-snippet': -1,
+      'max-snippet':       -1,
     },
-  },
-
-  verification: {
-    google: 'add-your-google-search-console-token-here',
   },
 }
 
@@ -128,8 +124,8 @@ const jsonLd = {
     {
       '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
       '@id': `${SITE_URL}/#organization`,
-      name: 'Bloom Stack',
-      alternateName: 'BloomStack',
+      name: 'Bloomstack',
+      alternateName: ['Bloom Stack', 'BloomStack'],
       url: SITE_URL,
       logo: {
         '@type': 'ImageObject',
@@ -138,11 +134,11 @@ const jsonLd = {
         contentUrl: `${SITE_URL}/images/bloomstack_logo.png`,
         width: 512,
         height: 512,
-        caption: 'Bloom Stack',
+        caption: 'Bloomstack',
       },
       image: `${SITE_URL}/images/og-image.png`,
       description:
-        'Bloom Stack is a full-service digital agency building mobile apps, modern websites, SaaS platforms, and AI-powered solutions for startups and businesses.',
+        'Bloomstack is a web design and development agency based in Bhubaneswar, India. We build stunning websites, portfolios, e-commerce stores, and apps for businesses across India and worldwide.',
       foundingDate: '2021',
       numberOfEmployees: { '@type': 'QuantitativeValue', value: 3 },
       address: {
@@ -160,42 +156,55 @@ const jsonLd = {
       },
       areaServed: ['IN', 'US', 'GB', 'AU', 'CA', 'AE'],
       priceRange: '$$',
+      email: 'bloomstack03@gmail.com',
       contactPoint: [
         {
           '@type': 'ContactPoint',
           contactType: 'sales',
           url: `${SITE_URL}/contact`,
+          email: 'bloomstack03@gmail.com',
           availableLanguage: ['English', 'Hindi', 'Odia'],
         },
         {
           '@type': 'ContactPoint',
           contactType: 'customer support',
           url: `${SITE_URL}/contact`,
+          email: 'bloomstack03@gmail.com',
         },
       ],
       sameAs: [
+        SITE_URL,
         'https://www.linkedin.com/in/sandeep-nayak-0547461a9',
       ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Digital Services',
+        name: 'Web Design & Development Services',
         itemListElement: [
           {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Mobile App Development',
-              description:
-                'Native iOS and Android apps, cross-platform React Native and Flutter apps for startups and businesses.',
+              name: 'Website Design & Development',
+              description: 'Custom websites built with Next.js and React — portfolios, landing pages, business sites, and more.',
+              provider: { '@id': `${SITE_URL}/#organization` },
             },
           },
           {
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Web Development',
-              description:
-                'Custom websites, SaaS platforms, dashboards, and landing pages built with Next.js, React, and Node.js.',
+              name: 'E-Commerce Store Development',
+              description: 'Full-featured online stores with product listings, cart, checkout, and payment gateway integration.',
+              provider: { '@id': `${SITE_URL}/#organization` },
+            },
+          },
+          {
+            '@type': 'Offer',
+            itemOffered: {
+              '@type': 'Service',
+              name: 'Mobile App Development',
+              description: 'Cross-platform mobile apps for iOS and Android built with React Native and Flutter.',
+              provider: { '@id': `${SITE_URL}/#organization` },
             },
           },
           {
@@ -203,26 +212,8 @@ const jsonLd = {
             itemOffered: {
               '@type': 'Service',
               name: 'UI/UX Design',
-              description:
-                'User research, wireframing, prototyping, and pixel-perfect UI design in Figma with dev-ready handoff.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'AI & Automation Solutions',
-              description:
-                'AI chatbots, ML integrations, data pipelines, and workflow automation to make your product smarter.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Backend & Cloud Development',
-              description:
-                'Scalable REST and GraphQL APIs, database design, auth, cloud deployment on AWS, GCP, and Vercel.',
+              description: 'Pixel-perfect UI design in Figma with full developer handoff for web and mobile products.',
+              provider: { '@id': `${SITE_URL}/#organization` },
             },
           },
         ],
@@ -234,13 +225,14 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: 'Bloom Stack',
-      description: 'App Development, Web Development & AI Solutions',
+      name: 'Bloomstack',
+      alternateName: 'Bloomstack Web Agency',
+      description: 'Web Design & Development Agency — India',
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en-IN',
       potentialAction: {
         '@type': 'SearchAction',
-        target: `${SITE_URL}/?s={search_term_string}`,
+        target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/?s={search_term_string}` },
         'query-input': 'required name=search_term_string',
       },
     },
@@ -250,12 +242,14 @@ const jsonLd = {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/#webpage`,
       url: SITE_URL,
-      name: 'Bloom Stack | App Development, Web Development & AI Solutions',
+      name: 'Bloomstack | Web Design & Development Agency — India',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
       description:
-        'We build high-performance mobile apps, modern websites, and intelligent AI solutions for startups and businesses.',
+        'Bloomstack builds stunning websites, e-commerce stores, portfolios, and mobile apps for businesses across India and worldwide.',
       inLanguage: 'en-IN',
+      datePublished: '2021-01-01',
+      dateModified: new Date().toISOString().split('T')[0],
       breadcrumb: {
         '@type': 'BreadcrumbList',
         itemListElement: [
@@ -271,47 +265,47 @@ const jsonLd = {
       mainEntity: [
         {
           '@type': 'Question',
-          name: 'What services does Bloom Stack offer?',
+          name: 'What is Bloomstack?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Bloom Stack offers mobile app development (iOS, Android, React Native, Flutter), web development (Next.js, SaaS, dashboards), UI/UX design, backend & cloud development, and AI & automation solutions.',
+            text: 'Bloomstack is a web design and development agency based in Bhubaneswar, Odisha, India. We build stunning websites, e-commerce stores, portfolios, and mobile apps for startups and businesses across India and worldwide.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How long does it take to build a mobile app?',
+          name: 'What services does Bloomstack offer?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'A simple marketing website takes 2–4 weeks. A mid-size web or mobile app typically runs 6–12 weeks depending on feature complexity. Large SaaS or multi-platform products are scoped individually.',
+            text: 'Bloomstack offers website design & development, e-commerce store development, mobile app development (iOS, Android, React Native, Flutter), UI/UX design, and digital branding services.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Do you work with startups?',
+          name: 'How long does it take to build a website with Bloomstack?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Yes. We specialise in working with early-stage startups — from MVP to full scale. We adapt our process to fit your stage and budget.',
+            text: 'A simple marketing website takes 2–4 weeks. An e-commerce or portfolio site typically takes 3–6 weeks. Larger projects are scoped individually after a discovery call.',
           },
         },
         {
           '@type': 'Question',
-          name: 'What technologies does Bloom Stack use?',
+          name: 'How can I contact Bloomstack?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We use React, Next.js, TypeScript, Tailwind CSS for frontend; React Native and Flutter for mobile; Node.js, Python, PostgreSQL for backend; AWS, Vercel, Firebase for cloud; and Figma for design.',
+            text: 'You can contact Bloomstack through our contact page at bloomstack.in/contact or by emailing bloomstack03@gmail.com. We typically respond within 24 hours.',
           },
         },
         {
           '@type': 'Question',
-          name: 'How is pricing structured?',
+          name: 'Does Bloomstack work with startups?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'We work on fixed-scope project pricing or monthly retainers. All pricing is transparent with no hidden fees. We require a 40% deposit to begin work with the balance split across milestones.',
+            text: 'Yes. Bloomstack specialises in working with early-stage startups and small businesses — from MVP to full scale. We adapt our process to fit your stage and budget.',
           },
         },
         {
           '@type': 'Question',
-          name: 'Will I own the code after the project?',
+          name: 'Will I own the website after Bloomstack builds it?',
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Yes — 100%. Upon final payment, all source code, design files, and assets are transferred to you with no licensing restrictions.',
