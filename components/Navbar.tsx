@@ -47,12 +47,12 @@ export default function Navbar({ onOpenAbout, onOpenProducts, onOpenFAQ, onOpenO
           style={{
             height: '64px',
             padding: '0 10px 0 14px',
-            background: scrolled ? 'rgba(8,4,20,0.88)' : 'rgba(255,255,255,0.10)',
+            background: 'rgba(8,4,20,0.88)',
             backdropFilter: 'blur(24px)',
             WebkitBackdropFilter: 'blur(24px)',
             borderRadius: '9999px',
-            border: scrolled ? '1px solid rgba(255,255,255,0.10)' : '1px solid rgba(255,255,255,0.18)',
-            boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.4)' : '0 4px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.12)',
+            border: '1px solid rgba(255,255,255,0.10)',
+            boxShadow: scrolled ? '0 8px 32px rgba(0,0,0,0.5)' : '0 4px 20px rgba(0,0,0,0.3)',
             transition: 'background 0.3s ease, box-shadow 0.3s ease, border 0.3s ease',
           }}
         >
