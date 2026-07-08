@@ -123,7 +123,7 @@ export default function Hero() {
       >
         {/* Badge */}
         <motion.div
-          className="inline-flex items-center gap-2 px-5 py-[9px] rounded-full mb-7 text-[11px] font-bold tracking-[2.5px] uppercase"
+          className="inline-flex items-center gap-2 px-5 py-[9px] rounded-full mb-7 text-[11px] font-bold tracking-[2.5px] uppercase font-inter"
           style={{
             background: 'rgba(124,58,237,0.1)',
             color: '#7c3aed',
@@ -168,7 +168,7 @@ export default function Hero() {
 
         {/* Subtitle */}
         <motion.p
-          className="mt-5 sm:mt-6 leading-[1.72] mx-auto"
+          className="mt-5 sm:mt-6 leading-[1.72] mx-auto font-inter"
           style={{ color: '#6b7280', maxWidth: '460px', fontSize: 'clamp(14px, 1.6vw, 17px)' }}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -257,22 +257,22 @@ export default function Hero() {
                 {card.icon}
               </div>
 
-              {/* Question text — Instrument Serif */}
+              {/* Question text — Instrument Serif (same as heading) */}
               <p
-                className="m-0 flex-1 text-center"
+                className="m-0 flex-1 text-center font-instrument"
                 style={{
-                  fontFamily: 'var(--font-instrument), Georgia, serif',
                   fontSize: isCenter ? 'clamp(13px, 1.5vw, 17px)' : 'clamp(11px, 1.3vw, 14px)',
                   lineHeight: 1.45,
                   color: '#0f0a1e',
+                  fontWeight: 400,
                 }}
               >
                 {card.text}
               </p>
 
-              {/* Footer stats */}
+              {/* Footer stats — Inter */}
               <div
-                className="flex items-center justify-center gap-2 mt-3 pt-3"
+                className="flex items-center justify-center gap-2 mt-3 pt-3 font-inter"
                 style={{ borderTop: '1px solid #f0eef8' }}
               >
                 <span style={{ color: '#7c3aed', fontSize: 'clamp(9px, 1vw, 11px)', fontWeight: 600 }}>

@@ -19,9 +19,10 @@ const config: Config = {
         muted:   'var(--muted)',
       },
       fontFamily: {
-        archivo: ['var(--font-archivo)', 'sans-serif'],
-        inter:   ['var(--font-inter)', 'sans-serif'],
-        mono:    ['var(--font-roboto-mono)', 'monospace'],
+        archivo:     ['var(--font-archivo)', 'sans-serif'],
+        inter:       ['var(--font-inter)', 'sans-serif'],
+        mono:        ['var(--font-roboto-mono)', 'monospace'],
+        instrument:  ['var(--font-instrument)', 'Georgia', 'serif'],
       },
     },
   },
