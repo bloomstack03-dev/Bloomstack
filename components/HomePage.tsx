@@ -11,7 +11,7 @@ import ProjectOverlay from '@/components/ProjectOverlay'
 import TechStack     from '@/components/TechStack'
 import LogoWall      from '@/components/LogoWall'
 import Contact       from '@/components/Contact'
-import CTASection    from '@/components/CTASection'
+import Testimonials  from '@/components/Testimonials'
 import GlobalReach   from '@/components/GlobalReach'
 import Footer        from '@/components/Footer'
 import { PROJECTS }  from '@/lib/projects'
@@ -134,7 +134,7 @@ export default function HomePage() {
       </TracingBeam>
       {/* <LogoWall /> */}
       <Contact />
-      <CTASection />
+      <Testimonials />
       {/* <GlobalReach /> */}
       <motion.div
         initial={{ y: 100, scale: 0.94, opacity: 0 }}
