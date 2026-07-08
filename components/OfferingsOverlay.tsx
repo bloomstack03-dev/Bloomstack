@@ -66,6 +66,16 @@ const OFFERINGS: Offering[] = [
     image: '/images/marriage_event.png',
     demoUrl: 'https://marriege-event-management.vercel.app/',
   },
+  {
+    id: 'furniture',
+    name: 'Furniture & Home Decor Store',
+    category: 'Web · E-Commerce',
+    desc: 'Elegant online stores for furniture and home décor brands — product catalogues, room visualisations, filter by style, and a seamless checkout experience.',
+    tags: ['Product Catalogue', 'E-Commerce', 'Filter & Search', 'Brand'],
+    accent: '#92400e',
+    image: '/images/furniture.png',
+    demoUrl: 'https://furniture-website-7ikz.vercel.app/',
+  },
 ]
 
 interface Props { onClose: () => void }
