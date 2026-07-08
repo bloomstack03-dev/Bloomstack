@@ -100,6 +100,12 @@ export default function Testimonials() {
         style={{ height: '120px', background: 'linear-gradient(to bottom, #18181f 0%, transparent 100%)' }}
       />
 
+      {/* Bottom fade — blends with the footer section below */}
+      <div
+        className="absolute bottom-0 left-0 right-0 pointer-events-none z-10"
+        style={{ height: '120px', background: 'linear-gradient(to top, #0f0338 0%, transparent 100%)' }}
+      />
+
       {/* Central radial glow */}
       <div
         className="absolute inset-0 pointer-events-none"
