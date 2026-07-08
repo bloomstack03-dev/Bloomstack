@@ -142,17 +142,17 @@ export default function HomePage() {
         viewport={{ once: true, amount: 0.05 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         style={{
-          background: 'linear-gradient(to bottom, #0f0338 0%, #2d0a8a 22%, #5b21b6 48%, #7c3aed 68%, #9d6eea 85%, #b49ee8 100%)',
+          background: '#000000',
           paddingTop: '80px',
           transformOrigin: 'bottom center',
         }}
       >
         <Footer onOpenAbout={openAbout} onOpenProducts={openProducts} onOpenFAQ={openFAQ} />
         <div className="flex items-center justify-between flex-wrap gap-4 px-5 sm:px-[clamp(20px,5vw,84px)] pb-10 pt-8 max-w-[1148px] mx-auto">
-          <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
+          <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(255,255,255,0.4)' }}>
             © {new Date().getFullYear()} Bloomstack. All Rights Reserved.
           </span>
-          <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(0,0,0,0.75)' }}>
+          <span className="text-sm font-bold tracking-[1.8px] uppercase" style={{ color: 'rgba(255,255,255,0.4)' }}>
             Bhubaneswar, Odisha, India
           </span>
         </div>
