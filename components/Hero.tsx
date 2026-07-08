@@ -152,8 +152,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          Your brand deserves a website<br />
-          that{' '}
+          Your brand deserves<br />
           <span
             className="italic"
             style={{
@@ -162,7 +161,7 @@ export default function Hero() {
               WebkitTextFillColor: 'transparent',
             }}
           >
-            truly converts
+            a website that converts
           </span>
         </motion.h1>
 
