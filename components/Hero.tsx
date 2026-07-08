@@ -1,203 +1,214 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
-import { gsap } from 'gsap'
-import { motion } from 'framer-motion'
-import Image from 'next/image'
 import Link from 'next/link'
-import { HoverBorderGradient } from '@/components/ui/hover-border-gradient'
-import { NumberTicker } from '@/components/ui/number-ticker'
+import Image from 'next/image'
+import { motion } from 'framer-motion'
+
+const CARDS = [
+  { img: '/images/photography.png', label: 'Photography Portfolio', sub: 'Creative · Web', rotate: -12, x: -260, z: 1 },
+  { img: '/images/cafe.png',        label: 'Café & Restaurant',     sub: 'Food · Hospitality', rotate: 0, x: 0, z: 10 },
+  { img: '/images/interior_design.png', label: 'Interior Design',   sub: 'Luxury · Lifestyle', rotate: 12, x: 260, z: 1 },
+]
 
 export default function Hero() {
-  const entersRef = useRef<HTMLDivElement>(null)
-  const [btnHovered, setBtnHovered] = useState(false)
-
-  useEffect(() => {
-    const root = entersRef.current
-    if (!root) return
-    const enters = [...root.querySelectorAll<HTMLElement>('[data-enter]')]
-    gsap.set(enters, { opacity: 0, y: 32 })
-    gsap.to(enters, {
-      opacity: 1, y: 0,
-      duration: 0.9, stagger: 0.12,
-      ease: 'power3.out', delay: 1.4,
-    })
-  }, [])
-
   return (
     <section
       id="home"
-      ref={entersRef as React.RefObject<HTMLDivElement>}
-      className="relative w-full flex flex-col overflow-hidden"
-      style={{ height: '100dvh', minHeight: '100svh', scrollMarginTop: '80px' }}
+      className="relative w-full overflow-hidden flex flex-col"
+      style={{ minHeight: '100dvh' }}
     >
-      {/* Background image */}
-      <div className="absolute inset-0 -z-10">
-        <Image
-          src="/images/hero.png"
-          alt="Hero background"
-          fill priority
-          className="object-cover"
-        />
-        {/* gradient overlay — darker at edges, lighter in center */}
-        <div className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to bottom, rgba(4,2,14,0.55) 0%, rgba(4,2,14,0.35) 40%, rgba(4,2,14,0.55) 75%, rgba(4,2,14,0.92) 100%)',
-          }}
-        />
-      </div>
-
-      {/* Noise grain */}
+      {/* ── Gradient background ── */}
       <div
-        className="absolute inset-0 -z-[5] pointer-events-none opacity-[0.55] mix-blend-screen"
+        className="absolute inset-0 -z-10"
         style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")",
-          backgroundRepeat: 'repeat',
-          backgroundSize: '160px 160px',
+          background:
+            'linear-gradient(130deg, #dcd6f7 0%, #ece8fb 20%, #f5f0ff 45%, #fdf6ee 72%, #faf1e0 100%)',
         }}
       />
 
-      {/* Main content — centred vertically */}
+      {/* ── Dashed grid overlay ── */}
       <div
-        className="flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8 pb-10"
-        style={{ paddingTop: 'calc(var(--banner-h, 0px) + 120px)' }}
+        className="absolute inset-0 -z-[5] pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(130,110,190,0.13) 1px, transparent 1px), linear-gradient(90deg, rgba(130,110,190,0.13) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+          maskImage: 'radial-gradient(ellipse 80% 70% at 50% 40%, black 40%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 70% at 50% 40%, black 40%, transparent 100%)',
+        }}
+      />
+
+      {/* ── Floating element: purple heart pill (top-right) ── */}
+      <motion.div
+        className="absolute hidden sm:flex items-center justify-center rounded-[22px] shadow-xl"
+        style={{ top: '18%', right: '7%', width: 60, height: 60, background: '#b09fec' }}
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1, y: [0, -10, 0] }}
+        transition={{ opacity: { duration: 0.5, delay: 1.2 }, scale: { duration: 0.5, delay: 1.2 }, y: { duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1.5 } }}
       >
+        <svg viewBox="0 0 24 24" fill="white" className="w-[26px] h-[26px]">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </motion.div>
 
-        {/* Tag pill */}
-        <div
-          data-enter
-          className="inline-flex items-center gap-2 px-4 py-[7px] rounded-full mb-6 sm:mb-8 text-xs font-semibold tracking-[2px] uppercase"
+      {/* ── Floating element: yellow star circle (left-center) ── */}
+      <motion.div
+        className="absolute hidden sm:flex items-center justify-center rounded-full shadow-lg"
+        style={{ top: '46%', left: '5%', width: 58, height: 58, background: '#f6c344' }}
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1, y: [0, 10, 0] }}
+        transition={{ opacity: { duration: 0.5, delay: 1.4 }, scale: { duration: 0.5, delay: 1.4 }, y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 } }}
+      >
+        <svg viewBox="0 0 24 24" fill="white" className="w-[22px] h-[22px]">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </motion.div>
+
+      {/* ── Floating element: small purple dot (right-center) ── */}
+      <motion.div
+        className="absolute hidden sm:block rounded-full"
+        style={{ top: '58%', right: '10%', width: 16, height: 16, background: '#a78bfa' }}
+        animate={{ scale: [1, 1.4, 1], opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+      />
+
+      {/* ── Floating element: green arrow pill (bottom-left of center) ── */}
+      <motion.div
+        className="absolute hidden md:flex items-center justify-center rounded-full shadow-md"
+        style={{ top: '35%', left: '13%', width: 46, height: 46, background: '#6ee7b7' }}
+        initial={{ opacity: 0, scale: 0.5 }}
+        animate={{ opacity: 1, scale: 1, rotate: [0, 15, 0] }}
+        transition={{ opacity: { duration: 0.5, delay: 1.6 }, scale: { duration: 0.5, delay: 1.6 }, rotate: { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 } }}
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px]">
+          <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>
+        </svg>
+      </motion.div>
+
+      {/* ── Main content ── */}
+      <div
+        className="flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8"
+        style={{ paddingTop: 'calc(var(--banner-h, 0px) + 90px)', paddingBottom: '20px' }}
+      >
+        {/* Badge */}
+        <motion.div
+          className="inline-flex items-center gap-2 px-5 py-[9px] rounded-full mb-7 text-[11px] font-bold tracking-[2.5px] uppercase"
           style={{
-            background: 'rgba(124,58,237,0.18)',
-            color: '#c4b5fd',
+            background: 'rgba(124,58,237,0.1)',
+            color: '#7c3aed',
+            border: '1px solid rgba(124,58,237,0.2)',
           }}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.4 }}
         >
-          <span className="w-[6px] h-[6px] rounded-full bg-purple inline-block" />
-          Full-Stack Developer &amp; Designer
-        </div>
+          <span className="w-[6px] h-[6px] rounded-full inline-block" style={{ background: '#7c3aed' }} />
+          Web Design &amp; Development Agency
+        </motion.div>
 
-        {/* Headline */}
-        <h1
-          data-enter
-          className="font-archivo font-extrabold leading-[1.06] tracking-tight text-white mx-auto"
-          style={{ fontSize: 'clamp(38px, 7vw, 90px)', maxWidth: '900px' }}
+        {/* Heading */}
+        <motion.h1
+          className="font-archivo font-black leading-[1.07] tracking-tight mx-auto m-0"
+          style={{ fontSize: 'clamp(36px, 6.2vw, 80px)', maxWidth: '820px', color: '#0f0a1e' }}
+          initial={{ opacity: 0, y: 32 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          Elevate Your Brand<br />
-          with Our{' '}
+          Your brand deserves<br />
+          a website that{' '}
           <span
-            className="italic"
+            className="italic relative inline-block"
             style={{
-              background: 'linear-gradient(90deg, #a78bfa 0%, #c4b5fd 50%, #818cf8 100%)',
+              background: 'linear-gradient(90deg, #7c3aed 0%, #a78bfa 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}
           >
-            Creative
-          </span>{' '}
-          Magic
-        </h1>
+            converts
+          </span>
+        </motion.h1>
 
-        {/* Sub-description */}
-        <p
-          data-enter
-          className="mt-5 sm:mt-6 text-base sm:text-lg leading-relaxed mx-auto"
-          style={{ color: 'rgba(255,255,255,0.62)', maxWidth: '520px' }}
+        {/* Subtitle */}
+        <motion.p
+          className="mt-5 sm:mt-6 leading-[1.72] mx-auto"
+          style={{ color: '#6b7280', maxWidth: '460px', fontSize: 'clamp(14px, 1.6vw, 17px)' }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.65 }}
         >
-          We craft high-performance apps, stunning websites, and intelligent
-          automation that help your business grow faster.
-        </p>
+          We craft stunning portfolios, cafés, e-commerce stores and more — websites your customers will remember.
+        </motion.p>
 
         {/* CTA buttons */}
-        <div data-enter className="flex flex-wrap items-center justify-center gap-3 mt-8 sm:mt-10">
-          {/* Primary */}
-          <motion.div
-            onHoverStart={() => setBtnHovered(true)}
-            onHoverEnd={() => setBtnHovered(false)}
-            animate={{
-              y: btnHovered ? -2 : 0,
-              boxShadow: btnHovered
-                ? '0 0 0 1px rgba(124,58,237,0.7), 0 10px 32px rgba(124,58,237,0.6)'
-                : '0 0 0 1px rgba(124,58,237,0.5), 0 6px 24px rgba(124,58,237,0.45)',
-            }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="rounded-full"
-            style={{ background: 'linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)' }}
+        <motion.div
+          className="flex flex-wrap items-center justify-center gap-3 mt-8 sm:mt-10"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.8 }}
+        >
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 px-7 py-[14px] rounded-full text-sm font-bold text-white no-underline transition-all duration-200 hover:scale-105"
+            style={{ background: '#0f0a1e', boxShadow: '0 4px 24px rgba(15,10,30,0.22)' }}
           >
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 px-7 py-[14px] rounded-full
-                         text-sm font-bold text-white no-underline"
-            >
-              Get In Touch
-              <motion.svg
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"
-                strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px]"
-                animate={{ x: btnHovered ? 4 : 0 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
-              >
-                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" />
-              </motion.svg>
-            </Link>
-          </motion.div>
+            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="w-[13px] h-[13px]">
+              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>
+            </svg>
+          </Link>
 
-          {/* Secondary */}
-          <a href="#product" className="no-underline">
-            <HoverBorderGradient
-              containerClassName="rounded-full"
-              className="inline-flex items-center gap-2 px-7 py-[14px] text-sm font-bold text-white"
-            >
-              Explore My Work
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3"
-                strokeLinecap="round" strokeLinejoin="round" className="w-[14px] h-[14px]">
-                <line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" />
-              </svg>
-            </HoverBorderGradient>
-          </a>
-        </div>
+          <button
+            onClick={() => document.getElementById('product')?.scrollIntoView({ behavior: 'smooth' })}
+            className="inline-flex items-center gap-2 px-7 py-[14px] rounded-full text-sm font-bold cursor-pointer border-0 transition-all duration-200 hover:scale-105"
+            style={{
+              color: '#0f0a1e',
+              background: 'rgba(255,255,255,0.75)',
+              boxShadow: '0 2px 12px rgba(15,10,30,0.1), inset 0 0 0 1.5px rgba(15,10,30,0.15)',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
+            Explore Work
+          </button>
+        </motion.div>
       </div>
 
-      {/* Bottom trust bar */}
+      {/* ── Fan cards at bottom ── */}
       <div
-        data-enter
-        className="relative z-10 w-full border-t px-4 sm:px-10 py-4 sm:py-5"
-        style={{ borderColor: 'rgba(255,255,255,0.1)', background: 'rgba(4,2,14,0.55)' }}
+        className="relative w-full flex items-end justify-center"
+        style={{ height: 'clamp(200px, 28vw, 320px)', marginTop: '-10px' }}
       >
-        <div className="max-w-[1080px] mx-auto flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-          <p className="text-xs sm:text-sm font-semibold tracking-wide text-center sm:text-left" style={{ color: 'rgba(255,255,255,0.5)' }}>
-            Trusted by <NumberTicker value={20} suffix="+" className="text-white font-bold" /> startups &amp; businesses
-          </p>
-
-          {/* Platform availability */}
-          <div className="flex items-center gap-2">
-            {/* iOS */}
-            <div className="flex items-center gap-[7px] px-3 py-[6px] rounded-full"
-                 style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <svg viewBox="0 0 24 24" className="w-[13px] h-[13px] flex-none" fill="rgba(255,255,255,0.75)">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-              </svg>
-              <span className="text-[10px] font-bold tracking-[1px]" style={{ color: 'rgba(255,255,255,0.7)' }}>iOS</span>
+        {CARDS.map((card, i) => (
+          <motion.div
+            key={card.img}
+            className="absolute rounded-[18px] overflow-hidden shadow-2xl"
+            style={{
+              width: i === 1 ? 'clamp(200px, 22vw, 280px)' : 'clamp(160px, 18vw, 230px)',
+              height: i === 1 ? 'clamp(180px, 20vw, 260px)' : 'clamp(150px, 16vw, 210px)',
+              bottom: i === 1 ? '-12px' : '-28px',
+              left: `calc(50% + ${card.x}px - ${i === 1 ? 140 : 115}px)`,
+              zIndex: card.z,
+              transformOrigin: 'bottom center',
+              rotate: `${card.rotate}deg`,
+            }}
+            initial={{ opacity: 0, y: 80, rotate: `${card.rotate * 1.5}deg` }}
+            animate={{ opacity: 1, y: 0, rotate: `${card.rotate}deg` }}
+            transition={{ duration: 1, delay: 0.9 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Image src={card.img} alt={card.label} fill className="object-cover object-center" />
+            {/* overlay */}
+            <div
+              className="absolute inset-0"
+              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%)' }}
+            />
+            <div className="absolute bottom-3 left-4 right-4 text-left">
+              <p className="m-0 text-white font-bold" style={{ fontSize: 'clamp(10px, 1.2vw, 13px)' }}>
+                {card.label}
+              </p>
+              <p className="m-0 text-white/60" style={{ fontSize: 'clamp(9px, 1vw, 11px)' }}>
+                {card.sub}
+              </p>
             </div>
-
-            {/* Android */}
-            <div className="flex items-center gap-[7px] px-3 py-[6px] rounded-full"
-                 style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.12)' }}>
-              <svg viewBox="0 0 24 24" className="w-[13px] h-[13px] flex-none" fill="rgba(255,255,255,0.75)">
-                <path d="M17.523 15.341c-.3 0-.545-.246-.545-.545V9.203c0-.3.245-.545.545-.545s.545.245.545.545v5.593c0 .299-.244.545-.545.545zm-11.046 0c-.3 0-.545-.246-.545-.545V9.203c0-.3.245-.545.545-.545s.545.245.545.545v5.593c-.001.299-.245.545-.545.545zm1.603 2.977c0 .3-.245.545-.545.545h-.6c-.3 0-.545-.245-.545-.545v-2.236h1.69v2.236zm7.84 0c0 .3-.244.545-.544.545h-.6c-.3 0-.545-.245-.545-.545v-2.236h1.689v2.236zm.963-9.501H8.117c-.006.112-.01.225-.01.339v7.38c0 .3.245.545.545.545h6.696c.3 0 .545-.245.545-.545V9.157c0-.115-.004-.228-.01-.34zM8.917 6.04l-.82-1.42a.22.22 0 0 0-.301-.08.22.22 0 0 0-.08.3l.84 1.455C7.394 6.87 6.71 7.952 6.632 9.2h10.736c-.078-1.249-.762-2.33-1.924-2.904l.84-1.456a.22.22 0 0 0-.08-.3.22.22 0 0 0-.3.08l-.82 1.421A5.58 5.58 0 0 0 12 5.556a5.58 5.58 0 0 0-3.083.484zm3.083-1.04a.612.612 0 1 1 0 1.224.612.612 0 0 1 0-1.224zm-2.25.544a.612.612 0 1 1 0 1.224.612.612 0 0 1 0-1.224z"/>
-              </svg>
-              <span className="text-[10px] font-bold tracking-[1px]" style={{ color: 'rgba(255,255,255,0.7)' }}>Android</span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 sm:gap-5 flex-wrap justify-center">
-            {['React', 'Next.js', 'Flutter', 'Node.js', 'Figma'].map(tech => (
-              <span key={tech} className="text-[10px] sm:text-xs font-bold tracking-[1.5px] uppercase"
-                style={{ color: 'rgba(255,255,255,0.32)' }}>
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
+          </motion.div>
+        ))}
       </div>
     </section>
   )
