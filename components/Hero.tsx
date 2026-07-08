@@ -1,12 +1,44 @@
 'use client'
 import Link from 'next/link'
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 
 const CARDS = [
-  { img: '/images/photography.png', label: 'Photography Portfolio', sub: 'Creative · Web', rotate: -12, x: -260, z: 1 },
-  { img: '/images/cafe.png',        label: 'Café & Restaurant',     sub: 'Food · Hospitality', rotate: 0, x: 0, z: 10 },
-  { img: '/images/interior_design.png', label: 'Interior Design',   sub: 'Luxury · Lifestyle', rotate: 12, x: 260, z: 1 },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="11" r="3"/><path d="M3 17l4-4 3 3 4-5 4 6"/>
+      </svg>
+    ),
+    iconBg: '#ede9fe', iconColor: '#7c3aed',
+    text: 'How do we build a photography website that truly stands out?',
+    meta: '12 demos available',
+    views: '2 week delivery',
+    rotate: -11, x: -255, z: 1, size: 'sm',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M3 12h18M4 7h16M4 17h16"/>
+      </svg>
+    ),
+    iconBg: '#e0e7ff', iconColor: '#4f46e5',
+    text: 'What makes a café or restaurant website convert visitors into customers?',
+    meta: '50+ clients served',
+    views: 'Live demo available',
+    rotate: 0, x: 0, z: 10, size: 'lg',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
+        <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+      </svg>
+    ),
+    iconBg: '#fef3c7', iconColor: '#d97706',
+    text: 'Is it possible to grow my business with just a great e-commerce store?',
+    meta: '8 demos available',
+    views: 'Fast delivery',
+    rotate: 11, x: 255, z: 1, size: 'sm',
+  },
 ]
 
 export default function Hero() {
@@ -181,41 +213,79 @@ export default function Hero() {
       {/* ── Fan cards at bottom ── */}
       <div
         className="relative w-full flex items-end justify-center"
-        style={{ height: 'clamp(200px, 28vw, 320px)', marginTop: '-10px' }}
+        style={{ height: 'clamp(220px, 30vw, 340px)', marginTop: '-10px' }}
       >
-        {CARDS.map((card, i) => (
-          <motion.div
-            key={card.img}
-            className="absolute rounded-[18px] overflow-hidden shadow-2xl"
-            style={{
-              width: i === 1 ? 'clamp(200px, 22vw, 280px)' : 'clamp(160px, 18vw, 230px)',
-              height: i === 1 ? 'clamp(180px, 20vw, 260px)' : 'clamp(150px, 16vw, 210px)',
-              bottom: i === 1 ? '-12px' : '-28px',
-              left: `calc(50% + ${card.x}px - ${i === 1 ? 140 : 115}px)`,
-              zIndex: card.z,
-              transformOrigin: 'bottom center',
-              rotate: `${card.rotate}deg`,
-            }}
-            initial={{ opacity: 0, y: 80, rotate: `${card.rotate * 1.5}deg` }}
-            animate={{ opacity: 1, y: 0, rotate: `${card.rotate}deg` }}
-            transition={{ duration: 1, delay: 0.9 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <Image src={card.img} alt={card.label} fill className="object-cover object-center" />
-            {/* overlay */}
-            <div
-              className="absolute inset-0"
-              style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 55%)' }}
-            />
-            <div className="absolute bottom-3 left-4 right-4 text-left">
-              <p className="m-0 text-white font-bold" style={{ fontSize: 'clamp(10px, 1.2vw, 13px)' }}>
-                {card.label}
+        {CARDS.map((card, i) => {
+          const isCenter = i === 1
+          const w = isCenter ? 'clamp(210px, 23vw, 290px)' : 'clamp(170px, 19vw, 240px)'
+          const h = isCenter ? 'clamp(200px, 22vw, 280px)' : 'clamp(170px, 18vw, 220px)'
+          const offsetX = isCenter ? 145 : 120
+
+          return (
+            <motion.div
+              key={i}
+              className="absolute flex flex-col rounded-[20px] overflow-hidden"
+              style={{
+                width: w,
+                height: h,
+                bottom: isCenter ? '-10px' : '-24px',
+                left: `calc(50% + ${card.x}px - ${offsetX}px)`,
+                zIndex: card.z,
+                transformOrigin: 'bottom center',
+                rotate: `${card.rotate}deg`,
+                background: '#ffffff',
+                boxShadow: isCenter
+                  ? '0 20px 60px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.1)'
+                  : '0 10px 36px rgba(0,0,0,0.12)',
+                padding: 'clamp(14px, 2vw, 22px)',
+              }}
+              initial={{ opacity: 0, y: 80, rotate: `${card.rotate * 1.6}deg` }}
+              animate={{ opacity: 1, y: 0, rotate: `${card.rotate}deg` }}
+              transition={{ duration: 1, delay: 0.9 + i * 0.13, ease: [0.16, 1, 0.3, 1] }}
+            >
+              {/* Icon circle */}
+              <div
+                className="flex items-center justify-center rounded-full flex-none mb-3"
+                style={{
+                  width: isCenter ? 40 : 34,
+                  height: isCenter ? 40 : 34,
+                  background: card.iconBg,
+                  color: card.iconColor,
+                  alignSelf: 'center',
+                }}
+              >
+                {card.icon}
+              </div>
+
+              {/* Question text — Instrument Serif */}
+              <p
+                className="m-0 flex-1 text-center"
+                style={{
+                  fontFamily: 'var(--font-instrument), Georgia, serif',
+                  fontSize: isCenter ? 'clamp(13px, 1.5vw, 17px)' : 'clamp(11px, 1.3vw, 14px)',
+                  lineHeight: 1.45,
+                  color: '#0f0a1e',
+                }}
+              >
+                {card.text}
               </p>
-              <p className="m-0 text-white/60" style={{ fontSize: 'clamp(9px, 1vw, 11px)' }}>
-                {card.sub}
-              </p>
-            </div>
-          </motion.div>
-        ))}
+
+              {/* Footer stats */}
+              <div
+                className="flex items-center justify-center gap-2 mt-3 pt-3"
+                style={{ borderTop: '1px solid #f0eef8' }}
+              >
+                <span style={{ color: '#7c3aed', fontSize: 'clamp(9px, 1vw, 11px)', fontWeight: 600 }}>
+                  {card.meta}
+                </span>
+                <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#d1d5db', display: 'inline-block', flexShrink: 0 }} />
+                <span style={{ color: '#9ca3af', fontSize: 'clamp(9px, 1vw, 11px)' }}>
+                  {card.views}
+                </span>
+              </div>
+            </motion.div>
+          )
+        })}
       </div>
     </section>
   )
