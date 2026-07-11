@@ -1,37 +1,39 @@
 import { NextResponse } from 'next/server'
 import nodemailer from 'nodemailer'
 
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: process.env.GMAIL_USER,
-    pass: process.env.GMAIL_APP_PASSWORD,
-  },
-})
+function createTransporter() {
+  return nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: {
+      user: process.env.GMAIL_USER,
+      pass: process.env.GMAIL_APP_PASSWORD,
+    },
+  })
+}
 
 export async function POST(req: Request) {
   try {
     const body = await req.json()
     const { name, email, phone, subject: enquirySubject, message, type } = body
 
-    let subject: string
-    let html: string
+    const transporter = createTransporter()
 
     if (type === 'subscribe') {
-      subject = `New Newsletter Subscriber — ${email}`
-      html = `
-        <div style="font-family:sans-serif;max-width:560px;margin:0 auto">
-          <h2 style="color:#6C2BD9">New Subscriber</h2>
-          <p><strong>Email:</strong> ${email}</p>
-        </div>
-      `
       await transporter.sendMail({
         from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
         to: 'bloomstack03@gmail.com',
         replyTo: email,
-        subject,
-        html,
+        subject: `New Newsletter Subscriber — ${email}`,
+        html: `
+          <div style="font-family:sans-serif;max-width:560px;margin:0 auto">
+            <h2 style="color:#6C2BD9">New Subscriber</h2>
+            <p><strong>Email:</strong> ${email}</p>
+          </div>
+        `,
       })
+
       await transporter.sendMail({
         from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
         to: email,
@@ -58,10 +60,17 @@ export async function POST(req: Request) {
           </div>
         `,
       })
+
       return NextResponse.json({ success: true })
-    } else {
-      subject = `New Enquiry from ${name} — ${enquirySubject || 'Contact Form'}`
-      html = `
+    }
+
+    // Contact form
+    await transporter.sendMail({
+      from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
+      to: 'bloomstack03@gmail.com',
+      replyTo: email,
+      subject: `New Enquiry from ${name} — ${enquirySubject || 'Contact Form'}`,
+      html: `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto">
           <h2 style="color:#6C2BD9">New Contact Form Submission</h2>
           <table style="width:100%;border-collapse:collapse">
@@ -74,19 +83,10 @@ export async function POST(req: Request) {
           <p style="color:#666"><strong>Message</strong></p>
           <p style="white-space:pre-wrap">${message}</p>
         </div>
-      `
-    }
-
-    await transporter.sendMail({
-      from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
-      to: 'bloomstack03@gmail.com',
-      replyTo: email,
-      subject,
-      html,
+      `,
     })
-    console.log('✅ Notification sent to bloomstack03@gmail.com')
 
-    if (type !== 'subscribe' && email) {
+    if (email) {
       await transporter.sendMail({
         from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
         to: email,
@@ -115,10 +115,9 @@ export async function POST(req: Request) {
       })
     }
 
-    console.log('✅ Auto-reply sent to', email)
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('❌ Email error:', err)
-    return NextResponse.json({ success: false }, { status: 500 })
+    return NextResponse.json({ success: false, error: String(err) }, { status: 500 })
   }
 }
