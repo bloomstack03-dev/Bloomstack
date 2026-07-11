@@ -1,28 +1,23 @@
 'use client'
 import { useEffect } from 'react'
-import Lenis from 'lenis'
+import LocomotiveScroll from 'locomotive-scroll'
 
 export default function SmoothScroll() {
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => 1 - Math.pow(1 - t, 4),
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-      touchMultiplier: 1.5,
-      infinite: false,
+    const scroll = new LocomotiveScroll({
+      lenisOptions: {
+        duration: 1.2,
+        easing: (t: number) => 1 - Math.pow(1 - t, 4),
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.5,
+        infinite: false,
+      },
+      autoStart: true,
     })
 
-    function raf(time: number) {
-      lenis.raf(time)
-      requestAnimationFrame(raf)
-    }
-
-    const id = requestAnimationFrame(raf)
-
     return () => {
-      cancelAnimationFrame(id)
-      lenis.destroy()
+      scroll.destroy()
     }
   }, [])
 
