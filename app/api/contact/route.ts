@@ -25,6 +25,40 @@ export async function POST(req: Request) {
           <p><strong>Email:</strong> ${email}</p>
         </div>
       `
+      await transporter.sendMail({
+        from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
+        to: 'bloomstack03@gmail.com',
+        replyTo: email,
+        subject,
+        html,
+      })
+      await transporter.sendMail({
+        from: `"Bloomstack" <${process.env.GMAIL_USER}>`,
+        to: email,
+        subject: 'Welcome to Bloomstack updates!',
+        html: `
+          <div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:32px 24px;background:#f9f9f9;border-radius:12px">
+            <div style="text-align:center;margin-bottom:28px">
+              <h1 style="margin:0;font-size:28px;color:#6C2BD9">Bloomstack</h1>
+            </div>
+            <h2 style="color:#111;font-size:20px;margin:0 0 12px">You're on the list!</h2>
+            <p style="color:#444;line-height:1.7;margin:0 0 16px">
+              Thanks for subscribing. You'll be the first to hear about new projects, launches, and updates from Bloomstack.
+            </p>
+            <p style="color:#444;line-height:1.7;margin:0 0 28px">
+              In the meantime, explore our work at
+              <a href="https://bloomstack.in" style="color:#6C2BD9;text-decoration:none">bloomstack.in</a>.
+            </p>
+            <div style="border-top:1px solid #e0e0e0;padding-top:20px;text-align:center;color:#888;font-size:13px">
+              <p style="margin:0">Bloomstack · Bhubaneswar, India</p>
+              <p style="margin:6px 0 0">
+                <a href="https://bloomstack.in" style="color:#6C2BD9;text-decoration:none">bloomstack.in</a>
+              </p>
+            </div>
+          </div>
+        `,
+      })
+      return NextResponse.json({ success: true })
     } else {
       subject = `New Enquiry from ${name} — ${enquirySubject || 'Contact Form'}`
       html = `
