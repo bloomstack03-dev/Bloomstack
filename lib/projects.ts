@@ -115,7 +115,7 @@ export const PROJECTS: Record<string, Project> = {
       { value: '+65%', label: 'Day-7 retention' },
     ],
     image: '/images/bookfleet_customer.jpeg',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/in/app/bookfleet/id6777178625',
     playStoreUrl: '#',
   },
   rider_app: {

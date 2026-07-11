@@ -42,7 +42,7 @@ const PRODUCTS: Product[] = [
     accent: '#FF6B35',
     link: '#',
     image: '/images/bookfleet_customer.jpeg',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/in/app/bookfleet/id6777178625',
     playStoreUrl: '#',
   },
   {
