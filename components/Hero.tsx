@@ -119,7 +119,7 @@ export default function Hero() {
       {/* ── Main content ── */}
       <div
         className="flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8"
-        style={{ paddingTop: 'calc(var(--banner-h, 0px) + 90px)', paddingBottom: '20px' }}
+        style={{ paddingTop: 'calc(var(--banner-h, 0px) + 80px)', paddingBottom: '16px' }}
       >
         {/* Badge */}
         <motion.div
@@ -209,9 +209,41 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* ── Fan cards at bottom ── */}
+      {/* ── Fan cards — mobile: center card only ── */}
+      <div className="md:hidden flex justify-center px-6 pb-14" style={{ marginTop: '-10px' }}>
+        <motion.div
+          className="flex flex-col rounded-[20px] overflow-hidden w-full"
+          style={{
+            maxWidth: 300,
+            height: 210,
+            background: '#ffffff',
+            boxShadow: '0 20px 60px rgba(0,0,0,0.18), 0 4px 16px rgba(0,0,0,0.1)',
+            padding: '20px',
+          }}
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="flex items-center justify-center rounded-full flex-none mb-3 mx-auto"
+            style={{ width: 40, height: 40, background: CARDS[1].iconBg, color: CARDS[1].iconColor }}>
+            {CARDS[1].icon}
+          </div>
+          <p className="m-0 flex-1 text-center font-instrument"
+            style={{ fontSize: 15, lineHeight: 1.45, color: '#0f0a1e', fontWeight: 400 }}>
+            {CARDS[1].text}
+          </p>
+          <div className="flex items-center justify-center gap-2 mt-3 pt-3 font-inter"
+            style={{ borderTop: '1px solid #f0eef8' }}>
+            <span style={{ color: '#7c3aed', fontSize: 11, fontWeight: 600 }}>{CARDS[1].meta}</span>
+            <span style={{ width: 4, height: 4, borderRadius: '50%', background: '#d1d5db', display: 'inline-block', flexShrink: 0 }} />
+            <span style={{ color: '#9ca3af', fontSize: 11 }}>{CARDS[1].views}</span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* ── Fan cards — desktop: full fan layout ── */}
       <div
-        className="relative w-full flex items-end justify-center"
+        className="hidden md:flex relative w-full items-end justify-center"
         style={{ height: 'clamp(220px, 30vw, 340px)', marginTop: '-10px', paddingBottom: '60px' }}
       >
         {CARDS.map((card, i) => {
@@ -242,7 +274,6 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0, rotate: `${card.rotate}deg` }}
               transition={{ duration: 1, delay: 0.9 + i * 0.13, ease: [0.16, 1, 0.3, 1] }}
             >
-              {/* Icon circle */}
               <div
                 className="flex items-center justify-center rounded-full flex-none mb-3"
                 style={{
@@ -255,8 +286,6 @@ export default function Hero() {
               >
                 {card.icon}
               </div>
-
-              {/* Question text — Instrument Serif (same as heading) */}
               <p
                 className="m-0 flex-1 text-center font-instrument"
                 style={{
@@ -268,8 +297,6 @@ export default function Hero() {
               >
                 {card.text}
               </p>
-
-              {/* Footer stats — Inter */}
               <div
                 className="flex items-center justify-center gap-2 mt-3 pt-3 font-inter"
                 style={{ borderTop: '1px solid #f0eef8' }}

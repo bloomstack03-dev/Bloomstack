@@ -6,7 +6,7 @@ import GlareHover from '@/components/GlareHover'
 import Footer from '@/components/Footer'
 
 /* ── Floating label input ── */
-function FloatingField({ label, type = 'text' }: { label: string; type?: string }) {
+function FloatingField({ label, type = 'text', name }: { label: string; type?: string; name: string }) {
   const [focused, setFocused] = useState(false)
   const [value, setValue] = useState('')
   const active = focused || !!value
@@ -17,7 +17,7 @@ function FloatingField({ label, type = 'text' }: { label: string; type?: string 
       transition: 'border-color 0.2s',
     }}>
       <input
-        type={type} required value={value}
+        type={type} required name={name} value={value}
         onChange={e => setValue(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
@@ -37,7 +37,7 @@ function FloatingField({ label, type = 'text' }: { label: string; type?: string 
 }
 
 /* ── Floating label select ── */
-function FloatingSelect({ label, options }: { label: string; options: string[] }) {
+function FloatingSelect({ label, options, name }: { label: string; options: string[]; name: string }) {
   const [focused, setFocused] = useState(false)
   const [value, setValue] = useState('')
   const active = focused || !!value
@@ -48,7 +48,7 @@ function FloatingSelect({ label, options }: { label: string; options: string[] }
       transition: 'border-color 0.2s',
     }}>
       <select
-        required value={value}
+        required name={name} value={value}
         onChange={e => setValue(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
@@ -78,7 +78,7 @@ function FloatingSelect({ label, options }: { label: string; options: string[] }
 }
 
 /* ── Floating label textarea ── */
-function FloatingTextarea({ label, rows = 5 }: { label: string; rows?: number }) {
+function FloatingTextarea({ label, rows = 5, name }: { label: string; rows?: number; name: string }) {
   const [focused, setFocused] = useState(false)
   const [value, setValue] = useState('')
   const active = focused || !!value
@@ -89,7 +89,7 @@ function FloatingTextarea({ label, rows = 5 }: { label: string; rows?: number })
       transition: 'border-color 0.2s',
     }}>
       <textarea
-        required rows={rows} value={value}
+        required rows={rows} name={name} value={value}
         onChange={e => setValue(e.target.value)}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
@@ -171,7 +171,38 @@ function InfoIcon({ type }: { type: string }) {
 
 export default function ContactPage() {
   const [sent, setSent] = useState(false)
-  const handleSubmit = (e: FormEvent) => { e.preventDefault(); setSent(true) }
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setLoading(true)
+    setError('')
+    const data = new FormData(e.currentTarget)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: data.get('name'),
+          email: data.get('email'),
+          phone: data.get('phone'),
+          subject: data.get('subject'),
+          message: data.get('message'),
+          type: 'contact',
+        }),
+      })
+      if (res.ok) {
+        setSent(true)
+      } else {
+        setError('Something went wrong. Please try again.')
+      }
+    } catch {
+      setError('Could not send message. Please check your connection.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <main style={{ background: 'var(--dark)', minHeight: '100vh', paddingTop: 'var(--banner-h, 0px)' }}>
@@ -322,17 +353,21 @@ export default function ContactPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <FloatingField label="Full Name" type="text" />
-                  <FloatingField label="Phone Number" type="tel" />
+                  <FloatingField label="Full Name" type="text" name="name" />
+                  <FloatingField label="Phone Number" type="tel" name="phone" />
                 </div>
-                <FloatingField label="Email Address" type="email" />
-                <FloatingSelect label="Subject" options={SUBJECTS} />
-                <FloatingTextarea label="Tell us about your project…" rows={5} />
+                <FloatingField label="Email Address" type="email" name="email" />
+                <FloatingSelect label="Subject" options={SUBJECTS} name="subject" />
+                <FloatingTextarea label="Tell us about your project…" rows={5} name="message" />
+
+                {error && (
+                  <p className="text-xs text-center m-0" style={{ color: '#f87171' }}>{error}</p>
+                )}
 
                 <motion.div
                   className="mt-1"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.97 }}
+                  whileHover={{ scale: loading ? 1 : 1.02 }}
+                  whileTap={{ scale: loading ? 1 : 0.97 }}
                   transition={{ duration: 0.2 }}
                 >
                   <GlareHover
@@ -342,14 +377,27 @@ export default function ContactPage() {
                   >
                     <button
                       type="submit"
+                      disabled={loading}
                       className="inline-flex items-center justify-center gap-2 text-dark px-6 py-[15px]
-                                 font-semibold text-sm cursor-pointer bg-transparent border-0 w-full"
+                                 font-semibold text-sm cursor-pointer bg-transparent border-0 w-full disabled:opacity-60"
                     >
-                      Send Message
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
-                           strokeLinecap="round" strokeLinejoin="round" className="w-[15px] h-[15px]">
-                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>
-                      </svg>
+                      {loading ? (
+                        <>
+                          Sending…
+                          <svg className="w-[15px] h-[15px] animate-spin" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeOpacity="0.3"/>
+                            <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="3" strokeLinecap="round"/>
+                          </svg>
+                        </>
+                      ) : (
+                        <>
+                          Send Message
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
+                               strokeLinecap="round" strokeLinejoin="round" className="w-[15px] h-[15px]">
+                            <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>
+                          </svg>
+                        </>
+                      )}
                     </button>
                   </GlareHover>
                 </motion.div>

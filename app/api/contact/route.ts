@@ -12,7 +12,7 @@ const transporter = nodemailer.createTransport({
 export async function POST(req: Request) {
   try {
     const body = await req.json()
-    const { name, email, company, message, type } = body
+    const { name, email, phone, subject, message, type } = body
 
     let subject: string
     let html: string
@@ -26,14 +26,15 @@ export async function POST(req: Request) {
         </div>
       `
     } else {
-      subject = `New Contact Form Submission from ${name}`
+      subject = `New Enquiry from ${name} — ${subject || 'Contact Form'}`
       html = `
         <div style="font-family:sans-serif;max-width:560px;margin:0 auto">
           <h2 style="color:#6C2BD9">New Contact Form Submission</h2>
           <table style="width:100%;border-collapse:collapse">
             <tr><td style="padding:8px 0;color:#666;width:100px"><strong>Name</strong></td><td style="padding:8px 0">${name}</td></tr>
             <tr><td style="padding:8px 0;color:#666"><strong>Email</strong></td><td style="padding:8px 0">${email}</td></tr>
-            <tr><td style="padding:8px 0;color:#666"><strong>Company</strong></td><td style="padding:8px 0">${company || '—'}</td></tr>
+            <tr><td style="padding:8px 0;color:#666"><strong>Phone</strong></td><td style="padding:8px 0">${phone || '—'}</td></tr>
+            <tr><td style="padding:8px 0;color:#666"><strong>Subject</strong></td><td style="padding:8px 0">${subject || '—'}</td></tr>
           </table>
           <hr style="margin:16px 0;border:none;border-top:1px solid #eee"/>
           <p style="color:#666"><strong>Message</strong></p>
