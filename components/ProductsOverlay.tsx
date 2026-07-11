@@ -53,7 +53,7 @@ const PRODUCTS: Product[] = [
     tech: ['Mobile UI Design', 'UX Research', 'Maps Integration', 'iOS & Android'],
     accent: '#FF6B35',
     link: '#',
-    image: '/images/bookfleet_customer.jpeg',
+    image: '/images/bookfleet_rider.jpeg',
     appStoreUrl: '#',
     playStoreUrl: '#',
   },

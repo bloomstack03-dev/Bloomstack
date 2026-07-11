@@ -119,6 +119,7 @@ export const PROJECTS: Record<string, Project> = {
     playStoreUrl: '#',
   },
   rider_app: {
+
     key: 'rider_app',
     title: 'Bookfleet Driver App',
     category: 'Mobile · Operations',
@@ -135,7 +136,7 @@ export const PROJECTS: Record<string, Project> = {
       { value: '4.8★', label: 'Driver satisfaction score' },
       { value: '–30%', label: 'Wrong booking rate' },
     ],
-    image: '/images/rider_app.png',
+    image: '/images/bookfleet_rider.jpeg',
     appStoreUrl: '#',
     playStoreUrl: '#',
   },
