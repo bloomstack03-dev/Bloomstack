@@ -54,7 +54,7 @@ const PRODUCTS: Product[] = [
     accent: '#FF6B35',
     link: '#',
     image: '/images/bookfleet_rider.jpeg',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/in/app/bookfleet-partner/id6778529631',
     playStoreUrl: '#',
   },
   {

@@ -137,7 +137,7 @@ export const PROJECTS: Record<string, Project> = {
       { value: '–30%', label: 'Wrong booking rate' },
     ],
     image: '/images/bookfleet_rider.jpeg',
-    appStoreUrl: '#',
+    appStoreUrl: 'https://apps.apple.com/in/app/bookfleet-partner/id6778529631',
     playStoreUrl: '#',
   },
   eazydrivez: {
