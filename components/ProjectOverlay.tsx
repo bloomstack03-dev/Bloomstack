@@ -93,6 +93,7 @@ export default function ProjectOverlay({ project, onClose }: Props) {
           alt={project.title}
           fill
           className="object-cover"
+          sizes="(max-width: 768px) 100vw, 60vw"
           priority
         />
         {/* gradient overlay */}

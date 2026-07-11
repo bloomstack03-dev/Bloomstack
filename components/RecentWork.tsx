@@ -176,6 +176,7 @@ function ProjectCard({ data, onOpen, imageHeight, desktopHeight, colIndex, rowIn
               alt={data.title}
               fill
               className="object-cover"
+              sizes="(max-width: 768px) 100vw, 50vw"
             />
           </motion.div>
 

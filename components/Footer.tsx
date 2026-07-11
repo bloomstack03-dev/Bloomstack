@@ -214,6 +214,7 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
               height={128}
               className="w-auto object-contain"
               style={{ height: '72px', mixBlendMode: 'screen' }}
+              sizes="240px"
             />
 
             {/* Tagline */}
