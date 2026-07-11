@@ -201,101 +201,42 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
         {/* ── Main grid ── */}
         <div
           ref={gridRef}
-          className="grid gap-10 sm:gap-12 md:gap-14 pt-6 sm:pt-8 md:pt-12 grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.7fr_1fr_1fr]"
+          className="grid gap-10 sm:gap-12 md:gap-16 pt-10 sm:pt-12 md:pt-16 grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.8fr_1fr_1fr]"
+          style={{ alignItems: 'start' }}
         >
 
-          {/* ── Left: brand + tagline + email ── */}
-          <div ref={leftColRef} className="flex flex-col gap-8">
-            <div>
-              <Image
-                src="/images/bloomstack_logo.png"
-                alt="Bloom Stack"
-                width={480}
-                height={128}
-                className="w-auto object-contain"
-                style={{ height: '160px', mixBlendMode: 'screen' }}
-              />
-            </div>
+          {/* ── Left: brand + tagline ── */}
+          <div ref={leftColRef} className="flex flex-col gap-6">
+            <Image
+              src="/images/bloomstack_logo.png"
+              alt="Bloomstack"
+              width={480}
+              height={128}
+              className="w-auto object-contain"
+              style={{ height: '72px', mixBlendMode: 'screen' }}
+            />
 
-            {/* Tagline — words wrapped for stagger */}
+            {/* Tagline */}
             <p
-              className="m-0 text-white leading-[1.4] font-archivo font-bold"
-              style={{ fontSize: 'clamp(22px, 3vw, 34px)' }}
+              className="m-0 text-white leading-[1.45] font-archivo font-bold"
+              style={{ fontSize: 'clamp(18px, 2.2vw, 26px)', maxWidth: '340px' }}
             >
               {TAGLINE_WORDS.map((word, i) => (
-                <span key={i} className="gsap-word inline-block mr-[0.28em]">{word}</span>
+                <span key={i} className="gsap-word inline-block mr-[0.25em]">{word}</span>
               ))}
             </p>
 
-            {/* Email subscription */}
-            <form onSubmit={handleSubmit} className="w-full max-w-[400px]">
-              {sent ? (
-                <motion.p
-                  className="text-lime text-sm font-semibold py-3"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                >
-                  Thanks! We&apos;ll be in touch.
-                </motion.p>
-              ) : (
-                <div className="relative pt-5">
-                  <motion.label
-                    className="absolute left-0 pointer-events-none font-medium"
-                    style={{ transformOrigin: 'left bottom' }}
-                    animate={{
-                      top:   emailActive ? 0 : 20,
-                      scale: emailActive ? 0.8 : 1,
-                      color: emailActive
-                        ? (emailFocused ? '#C5F23C' : 'rgba(255,255,255,0.5)')
-                        : 'rgba(255,255,255,0.38)',
-                    }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <span className="text-sm">Email</span>
-                  </motion.label>
-
-                  <div
-                    className="relative flex items-center transition-colors duration-200"
-                    style={{ borderBottom: `1px solid ${emailFocused ? 'rgba(197,242,60,0.6)' : 'rgba(255,255,255,0.22)'}` }}
-                  >
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={e => setEmail(e.target.value)}
-                      onFocus={() => setEmailFocused(true)}
-                      onBlur={() => setEmailFocused(false)}
-                      className="w-full bg-transparent text-sm text-white py-3 pr-12 outline-none"
-                    />
-                    <motion.button
-                      type="submit"
-                      className="absolute right-0 w-9 h-9 rounded-full flex items-center justify-center flex-none"
-                      style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.6)' }}
-                      whileHover={{ background: '#C5F23C', color: '#0B0B0B', scale: 1.1 }}
-                      whileTap={{ scale: 0.93 }}
-                      transition={{ duration: 0.2, ease: 'easeOut' }}
-                    >
-                      <motion.svg
-                        viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
-                        strokeLinecap="round" strokeLinejoin="round" className="w-[15px] h-[15px]"
-                        whileHover={{ x: 2 }}
-                        transition={{ duration: 0.18 }}
-                      >
-                        <line x1="5" y1="12" x2="19" y2="12"/>
-                        <polyline points="13 6 19 12 13 18"/>
-                      </motion.svg>
-                    </motion.button>
-                  </div>
-                </div>
-              )}
-            </form>
+            <p className="m-0 text-sm leading-[1.7]" style={{ color: 'var(--text-body)', maxWidth: '320px' }}>
+              Based in Bhubaneswar, India — working with businesses worldwide.
+            </p>
           </div>
 
           {/* ── Quick Links ── */}
           <div ref={quickColRef}>
-            <h4 className="font-archivo font-bold text-white text-[15px] mb-6 m-0 tracking-wide">
+            <h4 className="font-archivo font-bold text-white text-[13px] mb-6 m-0 tracking-[2px] uppercase">
               Quick Links
             </h4>
-            <ul className="list-none p-0 m-0 flex flex-col gap-[14px]">
+            <ul className="list-none p-0 m-0 flex flex-col gap-[13px]">
               {QUICK_LINKS.map(link => {
                 const hasHandler =
                   (link.action === 'about'    && !!onOpenAbout)    ||
@@ -331,16 +272,13 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
 
           {/* ── Services ── */}
           <div ref={svcColRef}>
-            <h4 className="font-archivo font-bold text-white text-[15px] mb-6 m-0 tracking-wide">
+            <h4 className="font-archivo font-bold text-white text-[13px] mb-6 m-0 tracking-[2px] uppercase">
               Services
             </h4>
-            <ul className="list-none p-0 m-0 flex flex-col gap-[14px]">
+            <ul className="list-none p-0 m-0 flex flex-col gap-[13px]">
               {SERVICES.map(s => (
                 <li key={s}>
-                  <span
-                    className="text-sm cursor-default transition-colors"
-                    style={{ color: 'var(--text-body)' }}
-                  >
+                  <span className="text-sm transition-colors" style={{ color: 'var(--text-body)' }}>
                     {s}
                   </span>
                 </li>
@@ -349,8 +287,73 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
           </div>
         </div>
 
+        {/* ── Email subscription — full-width row below columns ── */}
+        <div className="mt-10 sm:mt-12 pt-8 sm:pt-10" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+            <div>
+              <p className="m-0 text-white font-archivo font-bold text-[15px]">Stay in the loop</p>
+              <p className="m-0 mt-1 text-sm" style={{ color: 'var(--text-body)' }}>Get updates on new projects and launches.</p>
+            </div>
+            <form onSubmit={handleSubmit} className="w-full sm:w-auto sm:min-w-[360px]">
+              {sent ? (
+                <motion.p
+                  className="text-lime text-sm font-semibold py-3"
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                >
+                  Thanks! We&apos;ll be in touch.
+                </motion.p>
+              ) : (
+                <div className="relative pt-5">
+                  <motion.label
+                    className="absolute left-0 pointer-events-none font-medium"
+                    style={{ transformOrigin: 'left bottom' }}
+                    animate={{
+                      top:   emailActive ? 0 : 20,
+                      scale: emailActive ? 0.8 : 1,
+                      color: emailActive
+                        ? (emailFocused ? '#C5F23C' : 'rgba(255,255,255,0.5)')
+                        : 'rgba(255,255,255,0.38)',
+                    }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <span className="text-sm">Enter your email</span>
+                  </motion.label>
+                  <div
+                    className="relative flex items-center transition-colors duration-200"
+                    style={{ borderBottom: `1px solid ${emailFocused ? 'rgba(197,242,60,0.6)' : 'rgba(255,255,255,0.22)'}` }}
+                  >
+                    <input
+                      type="email"
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      onFocus={() => setEmailFocused(true)}
+                      onBlur={() => setEmailFocused(false)}
+                      className="w-full bg-transparent text-sm text-white py-3 pr-12 outline-none"
+                    />
+                    <motion.button
+                      type="submit"
+                      className="absolute right-0 w-9 h-9 rounded-full flex items-center justify-center flex-none"
+                      style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.6)' }}
+                      whileHover={{ background: '#C5F23C', color: '#0B0B0B', scale: 1.1 }}
+                      whileTap={{ scale: 0.93 }}
+                      transition={{ duration: 0.2, ease: 'easeOut' }}
+                    >
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2"
+                        strokeLinecap="round" strokeLinejoin="round" className="w-[15px] h-[15px]">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="13 6 19 12 13 18"/>
+                      </svg>
+                    </motion.button>
+                  </div>
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+
         {/* ── Divider ── */}
-        <div ref={dividerRef} className="h-px mt-14 mb-7" style={{ background: 'rgba(255,255,255,0.08)' }} />
+        <div ref={dividerRef} className="h-px mt-10 mb-7" style={{ background: 'rgba(255,255,255,0.08)' }} />
 
         {/* ── Bottom bar ── */}
         <div ref={bottomRef} className="flex items-center justify-between gap-5 flex-wrap pb-9">
