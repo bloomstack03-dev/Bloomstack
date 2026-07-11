@@ -116,7 +116,7 @@ export const PROJECTS: Record<string, Project> = {
     ],
     image: '/images/bookfleet_customer.jpeg',
     appStoreUrl: 'https://apps.apple.com/in/app/bookfleet/id6777178625',
-    playStoreUrl: '#',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ridezipto.customer',
   },
   rider_app: {
 
