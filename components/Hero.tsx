@@ -119,7 +119,7 @@ export default function Hero() {
       {/* ── Main content ── */}
       <div
         className="flex-1 flex flex-col items-center justify-center text-center px-5 sm:px-8"
-        style={{ paddingTop: 'calc(var(--banner-h, 0px) + 80px)', paddingBottom: '16px' }}
+        style={{ paddingTop: 'calc(var(--banner-h, 0px) + 120px)', paddingBottom: '16px' }}
       >
         {/* Badge */}
         <motion.div
