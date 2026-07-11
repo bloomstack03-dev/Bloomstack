@@ -55,7 +55,7 @@ const PRODUCTS: Product[] = [
     link: '#',
     image: '/images/bookfleet_rider.jpeg',
     appStoreUrl: 'https://apps.apple.com/in/app/bookfleet-partner/id6778529631',
-    playStoreUrl: '#',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.ridezipto.partner',
   },
   {
     id: 'eazydrivez',
