@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Purple circle background -->
+  <circle cx="128" cy="128" r="128" fill="#6C2BD9"/>
+  <!-- Lime 4-point bloom star — matches the star used across the site -->
+  <path d="M128 22 C132 72 160 96 234 128 C160 160 132 184 128 234 C124 184 96 160 22 128 C96 96 124 72 128 22 Z" fill="#C5F23C"/>
+</svg>

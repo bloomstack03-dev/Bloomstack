@@ -92,6 +92,15 @@ export const metadata: Metadata = {
     site:        '@bloomstack',
   },
 
+  icons: {
+    icon: [
+      { url: '/favicon.svg',  type: 'image/svg+xml' },
+      { url: '/icon',         type: 'image/png', sizes: '256x256' },
+    ],
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
+  },
+
   robots: {
     index:  true,
     follow: true,
