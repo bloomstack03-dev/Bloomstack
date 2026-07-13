@@ -210,21 +210,33 @@ const jsonLd = {
       },
     },
 
-    /* ── WebSite ── */
+    /* ── WebSite + SiteLinksSearchBox ── */
     {
       '@type': 'WebSite',
       '@id': `${SITE_URL}/#website`,
       url: SITE_URL,
       name: 'Bloomstack',
       alternateName: 'Bloomstack Web Agency',
-      description: 'Web Design & Development Agency — India',
+      description: 'Web Design & Development Agency — Bhubaneswar, India',
       publisher: { '@id': `${SITE_URL}/#organization` },
       inLanguage: 'en-IN',
+      /* Sitelinks Searchbox — tells Google a search box can appear in results */
       potentialAction: {
         '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/?s={search_term_string}` },
+        target: { '@type': 'EntryPoint', urlTemplate: `${SITE_URL}/search?q={search_term_string}` },
         'query-input': 'required name=search_term_string',
       },
+      /* hasPart — explicitly lists the key navigable sections */
+      hasPart: [
+        { '@type': 'WebPage', '@id': `${SITE_URL}/services`,                       name: 'Services',               url: `${SITE_URL}/services` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/services/web-development`,        name: 'Web Development',        url: `${SITE_URL}/services/web-development` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/services/mobile-app-development`, name: 'Mobile App Development', url: `${SITE_URL}/services/mobile-app-development` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/services/ui-ux-design`,           name: 'UI/UX Design',           url: `${SITE_URL}/services/ui-ux-design` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/work/bookfleet`,                  name: 'Bookfleet Case Study',   url: `${SITE_URL}/work/bookfleet` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/work/eazydrivez`,                 name: 'Eazydrivez Case Study',  url: `${SITE_URL}/work/eazydrivez` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/contact`,                         name: 'Contact',                url: `${SITE_URL}/contact` },
+        { '@type': 'WebPage', '@id': `${SITE_URL}/faq`,                             name: 'FAQ',                    url: `${SITE_URL}/faq` },
+      ],
     },
 
     /* ── WebPage (Home) ── */
@@ -300,6 +312,64 @@ const jsonLd = {
             '@type': 'Answer',
             text: 'Yes — 100%. Upon final payment, all source code, design files, and assets are transferred to you with no licensing restrictions.',
           },
+        },
+      ],
+    },
+
+    /* ── SiteNavigationElement — signals main site sections to Google ── */
+    {
+      '@type': 'ItemList',
+      '@id': `${SITE_URL}/#nav`,
+      name: 'Bloomstack Main Navigation',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Services',
+          description: 'Web development, mobile app development, and UI/UX design services for businesses in India.',
+          url: `${SITE_URL}/services`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Web Development',
+          description: 'Custom website and web app development using Next.js and React — based in Bhubaneswar, India.',
+          url: `${SITE_URL}/services/web-development`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: 'Mobile App Development',
+          description: 'iOS and Android app development using React Native and Flutter — for startups and businesses in India.',
+          url: `${SITE_URL}/services/mobile-app-development`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: 'UI/UX Design',
+          description: 'Figma-based UI/UX design, prototyping, and design systems for web and mobile products.',
+          url: `${SITE_URL}/services/ui-ux-design`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 5,
+          name: 'Our Work',
+          description: 'Case studies of websites and mobile apps designed and built by Bloomstack.',
+          url: `${SITE_URL}/work/bookfleet`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 6,
+          name: 'Contact',
+          description: 'Start your project with Bloomstack. Get a free quote within 24 hours.',
+          url: `${SITE_URL}/contact`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 7,
+          name: 'FAQ',
+          description: 'Answers to common questions about Bloomstack\'s web design and development services.',
+          url: `${SITE_URL}/faq`,
         },
       ],
     },
