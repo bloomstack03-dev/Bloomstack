@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
-import { Archivo, Inter, Roboto_Mono, Instrument_Serif } from 'next/font/google'
+import { Plus_Jakarta_Sans, Inter, Roboto_Mono, Instrument_Serif } from 'next/font/google'
 import './globals.css'
 import ScrollProgress from '@/components/ScrollProgress'
 import { StickyBanner } from '@/components/ui/sticky-banner'
 import SmoothScroll from '@/components/SmoothScroll'
 
-const archivo = Archivo({
+const archivo = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800', '900'],
+  weight: ['500', '600', '700', '800'],
   variable: '--font-archivo',
 })
 

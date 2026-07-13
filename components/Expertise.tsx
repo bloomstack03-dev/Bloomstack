@@ -238,15 +238,19 @@ function ExpertiseCard({
         <p className="text-sm text-muted m-0 leading-[1.65]">{card.desc}</p>
       </div>
 
-      {/* tag pills */}
+      {/* tag pills — glassmorphism */}
       <div className="flex flex-wrap gap-[7px] mt-auto">
         {card.tags.map(tag => (
           <span
             key={tag}
             className="text-[11px] font-semibold px-3 py-[5px] rounded-full"
             style={{
-              background: card.accent + '18',
+              background: card.accent + '12',
               color: card.accent === '#C5F23C' ? '#b5df30' : card.accent,
+              border: `1px solid ${card.accent}35`,
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              boxShadow: `0 0 8px ${card.accent}22`,
             }}
           >
             {tag}

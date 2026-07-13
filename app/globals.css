@@ -23,7 +23,7 @@
   --text:     #ffffff;
   --text-sub: #ededed;
   --text-nav: #c8c8c8;
-  --text-body:#b0b0b0;
+  --text-body:#9a9a9a;
   --text-dim: rgba(255,255,255,0.5);
   --glass:    rgba(255,255,255,0.05);
   --dark-rgb: 24 24 31;
@@ -85,6 +85,10 @@
 [data-theme="light"] [class*="bg-white\/"]   { background-color: rgba(0,0,0,0.05) !important; }
 
 * { box-sizing: border-box; }
+
+/* ── Typography polish ── */
+h1, h2, h3, h4, h5, h6 { letter-spacing: -0.02em; }
+p { line-height: 1.7; }
 
 /* hide native cursor only on pages that mount <SmoothCursor /> */
 @media (any-hover: hover) and (any-pointer: fine) {
