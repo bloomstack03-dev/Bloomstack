@@ -94,11 +94,11 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: '/favicon.svg',  type: 'image/svg+xml' },
-      { url: '/icon',         type: 'image/png', sizes: '256x256' },
+      { url: '/favicon.png', type: 'image/png', sizes: '256x256' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
     ],
-    shortcut: '/favicon.svg',
-    apple: '/favicon.svg',
+    shortcut: '/favicon.png',
+    apple: '/favicon.png',
   },
 
   robots: {

@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-  <!-- Purple circle background -->
-  <circle cx="128" cy="128" r="128" fill="#6C2BD9"/>
-  <!-- Lime 4-point bloom star — matches the star used across the site -->
-  <path d="M128 22 C132 72 160 96 234 128 C160 160 132 184 128 234 C124 184 96 160 22 128 C96 96 124 72 128 22 Z" fill="#C5F23C"/>
+  <!-- Dark green-grey circle matching the logo background -->
+  <circle cx="128" cy="128" r="128" fill="#1c2b1a"/>
+  <!-- Stylised B — white, shifted left of centre -->
+  <text x="90" y="178"
+        font-family="Arial Black, Arial, sans-serif"
+        font-size="130" font-weight="900"
+        fill="white" opacity="0.92">B</text>
+  <!-- Stylised S — lime green, overlapping right -->
+  <text x="138" y="178"
+        font-family="Arial Black, Arial, sans-serif"
+        font-size="110" font-weight="900"
+        fill="#7EC63A">S</text>
 </svg>
