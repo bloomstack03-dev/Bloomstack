@@ -330,7 +330,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${archivo.variable} ${inter.variable} ${robotoMono.variable} ${instrumentSerif.variable} font-inter`}>
         <StickyBanner className="bg-gradient-to-r from-[#7c3aed] to-[#5b21b6]">
           <p className="text-white text-xs sm:text-sm font-medium drop-shadow-md">
-            🚀 We&apos;re now accepting new projects for Q3 2025.{' '}
+            🚀 We&apos;re now accepting new projects for Q3 2026.{' '}
             <a href="/contact" className="underline underline-offset-2 hover:no-underline font-semibold">
               Let&apos;s talk →
             </a>

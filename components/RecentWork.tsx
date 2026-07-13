@@ -33,7 +33,7 @@ export default function RecentWork({ onOpen, onOpenProducts }: Props) {
           viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          Through meticulous planning, seamless execution, and creative problem-solving, we achieved remarkable project success.
+          Fast, pixel-perfect digital products that help businesses grow — here's some of our recent work.
         </motion.h2>
       </div>
 

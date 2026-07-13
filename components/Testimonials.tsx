@@ -1,75 +1,46 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 
 const TESTIMONIALS = [
   {
     id: 1,
-    quote: "Bloomstack delivered our photography website in under 2 weeks. The attention to detail and the way they showcased our portfolio was beyond what we expected. Clients keep complimenting the site every day.",
-    name: "Priya S.",
+    quote: "Bloomstack delivered our photography website in under 2 weeks. The detail in how they showcased the portfolio was beyond what we expected — clients compliment the site every single day.",
+    name: "Priya Sharma",
     role: "Professional Photographer",
+    website: null,
     initials: "PS",
     color: "#7c3aed",
   },
   {
     id: 2,
-    quote: "We needed an e-commerce store fast. Bloomstack built it quickly and made sure it was optimised for conversions. Our online visibility improved dramatically in the very first month.",
-    name: "Rahul M.",
+    quote: "We needed a booking platform fast. Bloomstack built it quickly, optimised it for conversions, and our online visibility shot up in the very first month. Worth every rupee.",
+    name: "Rahul Mohanty",
     role: "Founder, EazyDrivez",
+    website: "https://eazydrivez.com",
     initials: "RM",
     color: "#FF6B35",
   },
   {
     id: 3,
-    quote: "The café website they built is absolutely stunning. Customers frequently say they were impressed by the website before even visiting us. It's been the best investment for our business.",
-    name: "Ananya K.",
-    role: "Café Owner, Odisha",
+    quote: "The website they built for our café is stunning. Customers tell us they were impressed before even walking in. It's genuinely been the best investment we've made for the business.",
+    name: "Ananya Kulkarni",
+    role: "Café Owner, Bhubaneswar",
+    website: null,
     initials: "AK",
     color: "#F59E0B",
   },
   {
     id: 4,
-    quote: "Professional, responsive, and incredibly creative. Bloomstack understood our interior design brand perfectly and crafted a website that truly reflects our aesthetic. Highly recommended.",
-    name: "Vikram D.",
-    role: "Interior Designer",
+    quote: "They understood our interior design brand from day one. The website reflects exactly who we are — refined, warm, and aspirational. We get more inquiries in a week than we used to in a month.",
+    name: "Vikram Das",
+    role: "Principal Designer, SJ Decors",
+    website: "https://www.sjdecors.in",
     initials: "VD",
     color: "#10b981",
   },
 ]
-
-function MatrixBg() {
-  const [grid, setGrid] = useState('')
-
-  useEffect(() => {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+.,;!@#$%^&*=-_><'
-    const rows = 30
-    const cols = 100
-    const text = Array.from({ length: rows }, () =>
-      Array.from({ length: cols }, () =>
-        Math.random() > 0.4 ? chars[Math.floor(Math.random() * chars.length)] : ' '
-      ).join(' ')
-    ).join('\n')
-    setGrid(text)
-  }, [])
-
-  if (!grid) return null
-  return (
-    <pre
-      className="absolute inset-0 overflow-hidden pointer-events-none select-none"
-      style={{
-        color: 'rgba(180,190,255,0.07)',
-        fontFamily: 'monospace',
-        fontSize: '11px',
-        lineHeight: '1.65',
-        padding: '16px',
-        whiteSpace: 'pre',
-      }}
-    >
-      {grid}
-    </pre>
-  )
-}
 
 export default function Testimonials() {
   const [current, setCurrent] = useState(0)
@@ -114,8 +85,16 @@ export default function Testimonials() {
         }}
       />
 
-      {/* Matrix background */}
-      <MatrixBg />
+      {/* Subtle grid background */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage: 'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)',
+          WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%)',
+        }}
+      />
 
       {/* Content */}
       <div className="relative z-10 max-w-[860px] mx-auto text-center">
@@ -227,6 +206,17 @@ export default function Testimonials() {
                     <div>
                       <div className="font-bold text-sm" style={{ color: 'rgba(255,255,255,0.9)' }}>{TESTIMONIALS[current].name}</div>
                       <div className="text-xs mt-[2px]" style={{ color: 'rgba(255,255,255,0.45)' }}>{TESTIMONIALS[current].role}</div>
+                      {TESTIMONIALS[current].website && (
+                        <a
+                          href={TESTIMONIALS[current].website!}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs no-underline hover:underline mt-[2px] inline-block"
+                          style={{ color: 'rgba(197,242,60,0.7)' }}
+                        >
+                          Visit website ↗
+                        </a>
+                      )}
                     </div>
                   </div>
                 </motion.div>
