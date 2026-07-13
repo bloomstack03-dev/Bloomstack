@@ -19,19 +19,25 @@ export default function RecentWork({ onOpen, onOpenProducts }: Props) {
     <div className="relative max-w-[1180px] mx-auto px-5 sm:px-7 py-14 sm:py-20">
 
       <div className="relative z-[2]">
-        <div className="flex items-center gap-3 mb-[18px]">
+        <motion.div
+          className="flex items-center gap-3 mb-[18px]"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.4 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
           <p className="font-bold text-xs tracking-[2.5px] m-0" style={{ color: '#7c3aed' }}>RECENT WORK</p>
           <span className="text-xs font-bold px-2 py-[3px] rounded-full" style={{ background: 'rgba(108,43,217,0.10)', color: '#7c3aed' }}>
             <NumberTicker value={5} suffix=" Projects" once={false} />
           </span>
-        </div>
+        </motion.div>
         <motion.h2
           className="font-archivo font-bold max-w-[640px] leading-[1.18] tracking-tight m-0"
           style={{ fontSize:'clamp(24px,3.1vw,36px)', color: '#0b0b0b' }}
-          initial={{ opacity: 0, y: 36 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 36, filter: 'blur(4px)' }}
+          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
           viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.85, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
         >
           Fast, pixel-perfect digital products that help businesses grow — here's some of our recent work.
         </motion.h2>

@@ -185,11 +185,26 @@ export default function Hero() {
         >
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-7 py-[14px] rounded-full text-sm font-bold text-white no-underline transition-all duration-200 hover:scale-105"
-            style={{ background: '#0f0a1e', boxShadow: '0 4px 24px rgba(15,10,30,0.22)' }}
+            className="inline-flex items-center gap-2 px-7 py-[14px] rounded-full text-sm font-bold text-white no-underline relative overflow-hidden group/btn"
+            style={{
+              background: 'linear-gradient(110deg, #0f0a1e 0%, #2d1b6b 50%, #0f0a1e 100%)',
+              backgroundSize: '200% 100%',
+              boxShadow: '0 4px 24px rgba(15,10,30,0.28), 0 0 0 0 rgba(124,58,237,0)',
+              transition: 'transform 0.2s ease, box-shadow 0.3s ease, background-position 0.5s ease',
+            }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLElement).style.backgroundPosition = '100% 0'
+              ;(e.currentTarget as HTMLElement).style.transform = 'scale(1.05)'
+              ;(e.currentTarget as HTMLElement).style.boxShadow = '0 4px 28px rgba(15,10,30,0.32), 0 0 20px rgba(124,58,237,0.28)'
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLElement).style.backgroundPosition = '0% 0'
+              ;(e.currentTarget as HTMLElement).style.transform = 'scale(1)'
+              ;(e.currentTarget as HTMLElement).style.boxShadow = '0 4px 24px rgba(15,10,30,0.28), 0 0 0 0 rgba(124,58,237,0)'
+            }}
           >
             Get Started
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="w-[13px] h-[13px]">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" className="w-[13px] h-[13px] transition-transform duration-300 group-hover/btn:translate-x-0.5">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/>
             </svg>
           </Link>

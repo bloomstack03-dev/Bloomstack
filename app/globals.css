@@ -241,3 +241,16 @@ body {
 @media (max-width: 640px) {
   body { overscroll-behavior-x: none; }
 }
+
+/* ── Micro-interaction: gradient sweep for CTA buttons ── */
+@keyframes gradient-x {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Card scroll-blur reveal helper (applied via Framer filter) ── */
+/* The blur(6px)→blur(0px) is handled in JS; this just ensures GPU compositing */
+.will-reveal {
+  will-change: transform, opacity, filter;
+}
