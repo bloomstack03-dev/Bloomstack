@@ -36,11 +36,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: 'Bloomstack | Web Design & Development Agency — India',
+    default: 'Bloomstack | Web Design & Development Agency in Bhubaneswar',
     template: '%s | Bloomstack',
   },
   description:
-    'Bloomstack is a web design and development agency based in Bhubaneswar, India. We build stunning websites, portfolios, e-commerce stores, and mobile apps for startups and businesses worldwide.',
+    'Transform your brand with Bloomstack. We build high-performance Next.js websites, mobile apps, and custom UI/UX designs for businesses in India and worldwide. Get started today.',
   keywords: [
     'Bloomstack',
     'Bloomstack web agency',
@@ -69,9 +69,9 @@ export const metadata: Metadata = {
     type:     'website',
     url:      SITE_URL,
     siteName: 'Bloomstack',
-    title:    'Bloomstack | Web Design & Development Agency — India',
+    title:    'Bloomstack | Web Design & Development Agency in Bhubaneswar',
     description:
-      'Bloomstack builds stunning websites, e-commerce stores, portfolios, and mobile apps for businesses across India and worldwide.',
+      'Transform your brand with Bloomstack. High-performance websites, mobile apps, and UI/UX design for businesses in India and worldwide.',
     locale: 'en_IN',
     images: [
       {

@@ -1,10 +1,20 @@
 'use client'
 import { useState } from 'react'
+import Link from 'next/link'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { PROJECTS } from '@/lib/projects'
 import { CornerMarks } from '@/components/ui/corner-marks'
 import { NumberTicker } from '@/components/ui/number-ticker'
+
+/* Case study URL for each project key */
+const CASE_STUDY_SLUG: Record<string, string> = {
+  zipto:        'bookfleet',
+  customer_app: 'bookfleet-customer-app',
+  rider_app:    'bookfleet-driver-app',
+  eazydrivez:   'eazydrivez',
+  sjdecors:     'sj-decors',
+}
 
 interface Props {
   onOpen: (key: string) => void
@@ -179,7 +189,7 @@ function ProjectCard({ data, onOpen, imageHeight, desktopHeight, colIndex, rowIn
           >
             <Image
               src={data.image}
-              alt={data.title}
+              alt={`${data.title} — ${data.category.replace(' · ', ' ')} — ${data.services.slice(0, 2).join(' & ')} by Bloomstack, Bhubaneswar`}
               fill
               className="object-cover"
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -272,6 +282,16 @@ function ProjectCard({ data, onOpen, imageHeight, desktopHeight, colIndex, rowIn
           <p className="m-0 text-[14px] leading-relaxed" style={{ color: '#6b7280' }}>
             {data.services.slice(0, 3).join(' · ')}
           </p>
+          {CASE_STUDY_SLUG[data.key] && (
+            <Link
+              href={`/work/${CASE_STUDY_SLUG[data.key]}`}
+              onClick={e => e.stopPropagation()}
+              className="no-underline text-[11px] font-bold mt-2 inline-block"
+              style={{ color: '#7c3aed' }}
+            >
+              View case study →
+            </Link>
+          )}
         </div>
       </motion.div>
     </motion.div>

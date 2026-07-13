@@ -17,6 +17,7 @@ type CardData = {
   accentDark?: boolean
   expertiseKey?: ExpertiseKey
   href?: string
+  serviceHref?: string
   icon: React.ReactNode
 }
 
@@ -28,6 +29,7 @@ const CARDS: CardData[] = [
     tags: ['React Native', 'Flutter', 'iOS & Android'],
     accent: '#6C2BD9',
     expertiseKey: 'app',
+    serviceHref: '/services/mobile-app-development',
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-9 h-9">
         <rect x="10" y="4" width="18" height="32" rx="4" fill="rgba(108,43,217,0.3)" stroke="rgba(108,43,217,0.8)" strokeWidth="1.5"/>
@@ -46,6 +48,7 @@ const CARDS: CardData[] = [
     accent: '#C5F23C',
     accentDark: true,
     expertiseKey: 'web',
+    serviceHref: '/services/web-development',
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-9 h-9">
         <rect x="4" y="8" width="40" height="28" rx="5" fill="rgba(197,242,60,0.15)" stroke="rgba(197,242,60,0.6)" strokeWidth="1.5"/>
@@ -65,6 +68,7 @@ const CARDS: CardData[] = [
     tags: ['Figma', 'Prototyping', 'Design Systems'],
     accent: '#19b3c6',
     expertiseKey: 'uiux',
+    serviceHref: '/services/ui-ux-design',
     icon: (
       <svg viewBox="0 0 48 48" fill="none" className="w-9 h-9">
         <rect x="6" y="6" width="36" height="36" rx="8" fill="rgba(25,179,198,0.12)" stroke="rgba(25,179,198,0.5)" strokeWidth="1.5"/>
@@ -254,24 +258,33 @@ function ExpertiseCard({
           <p className="text-sm text-muted m-0 leading-[1.65]">{card.desc}</p>
         </div>
 
-        {/* tag pills — glassmorphism */}
+        {/* tag pills — glassmorphism; links to service page if available */}
         <div className="flex flex-wrap gap-[7px] mt-auto">
-          {card.tags.map(tag => (
-            <span
-              key={tag}
-              className="text-[11px] font-semibold px-3 py-[5px] rounded-full"
-              style={{
-                background: card.accent + '12',
-                color: card.accent === '#C5F23C' ? '#b5df30' : card.accent,
-                border: `1px solid ${card.accent}35`,
-                backdropFilter: 'blur(8px)',
-                WebkitBackdropFilter: 'blur(8px)',
-                boxShadow: `0 0 8px ${card.accent}22`,
-              }}
-            >
-              {tag}
-            </span>
-          ))}
+          {card.tags.map(tag => {
+            const pillStyle = {
+              background: card.accent + '12',
+              color: card.accent === '#C5F23C' ? '#b5df30' : card.accent,
+              border: `1px solid ${card.accent}35`,
+              backdropFilter: 'blur(8px)',
+              WebkitBackdropFilter: 'blur(8px)',
+              boxShadow: `0 0 8px ${card.accent}22`,
+            }
+            return card.serviceHref ? (
+              <Link
+                key={tag}
+                href={card.serviceHref}
+                onClick={e => e.stopPropagation()}
+                className="text-[11px] font-semibold px-3 py-[5px] rounded-full no-underline"
+                style={pillStyle}
+              >
+                {tag}
+              </Link>
+            ) : (
+              <span key={tag} className="text-[11px] font-semibold px-3 py-[5px] rounded-full" style={pillStyle}>
+                {tag}
+              </span>
+            )
+          })}
         </div>
 
         {/* arrow indicator */}
