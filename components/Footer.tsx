@@ -357,7 +357,8 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
         <div ref={dividerRef} className="h-px mt-10 mb-7" style={{ background: 'rgba(255,255,255,0.08)' }} />
 
         {/* ── Bottom bar ── */}
-        <div ref={bottomRef} className="flex items-center justify-between gap-5 flex-wrap pb-9">
+        <div ref={bottomRef} className="flex flex-col gap-4 pb-9">
+          <div className="flex items-center justify-between gap-5 flex-wrap">
           <div ref={socialsRef} className="flex items-center gap-[10px]">
             <SocialBtn href="#" label="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="w-[17px] h-[17px]">
@@ -400,6 +401,10 @@ export default function Footer({ onOpenAbout, onOpenProducts, onOpenFAQ, noAnima
           >
             Privacy &amp; Cookie Policy
           </Link>
+          </div>
+          <p className="m-0 text-xs" style={{ color: 'var(--muted)' }}>
+            Operated by <span style={{ color: 'rgba(255,255,255,0.45)' }}>Zipto Hyper Logistics Private Limited</span>
+          </p>
         </div>
       </div>
     </footer>
