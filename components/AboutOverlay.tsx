@@ -474,16 +474,9 @@ export default function AboutOverlay({ onClose }: { onClose: () => void }) {
               Back to site
             </button>
           </motion.div>
-          <motion.p
-            className="mt-10 text-xs"
-            style={{ color: 'rgba(255,255,255,0.3)' }}
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: false, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
-          >
-            Operated by <span style={{ color: 'rgba(255,255,255,0.5)' }}>Zipto Hyperlogistics Private Limited</span>
-          </motion.p>
+          <p className="mt-10 text-xs" style={{ color: 'rgba(255,255,255,0.45)' }}>
+            Operated by <span style={{ color: 'rgba(255,255,255,0.75)' }}>Zipto Hyperlogistics Private Limited</span>
+          </p>
         </div>
       </div>
     </div>
