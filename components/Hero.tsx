@@ -134,7 +134,7 @@ export default function Hero() {
           transition={{ duration: 0.55, delay: 0.4 }}
         >
           <span className="w-[6px] h-[6px] rounded-full inline-block" style={{ background: '#7c3aed' }} />
-          Web Design &amp; Development Agency
+          Best Web &amp; App Development Agency in India
         </motion.div>
 
         {/* Heading */}
@@ -173,7 +173,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.65 }}
         >
-          We craft stunning portfolios, cafés, e-commerce stores and more — websites your customers will remember.
+          We craft high-performance websites, mobile apps, and UI/UX designs for startups and businesses across India — Bhubaneswar's top web &amp; app development agency.
         </motion.p>
 
         {/* CTA buttons */}

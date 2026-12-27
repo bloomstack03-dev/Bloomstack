@@ -36,28 +36,32 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: 'Bloomstack | Web Design & Development Agency in Bhubaneswar',
+    default: 'Bloomstack | Best Web Design & App Development Agency in India',
     template: '%s | Bloomstack',
   },
   description:
-    'Transform your brand with Bloomstack. We build high-performance Next.js websites, mobile apps, and custom UI/UX designs for businesses in India and worldwide. Get started today.',
+    'Bloomstack is one of the best web design and app development agencies in India. We build high-performance websites, mobile apps, and UI/UX designs for startups and businesses. Based in Bhubaneswar, Odisha — serving clients across India and worldwide.',
   keywords: [
     'Bloomstack',
-    'Bloomstack web agency',
-    'Bloomstack India',
+    'best web development agency India',
+    'best app development company India',
+    'top website development agency India',
+    'best web design agency Bhubaneswar',
+    'best website and app development agency',
+    'web and app development company India',
+    'website app development agency India',
     'web development agency India',
+    'app development agency India',
     'web design agency Bhubaneswar',
     'website development Odisha',
-    'e-commerce website development',
-    'photography website design',
-    'restaurant website design India',
-    'interior design website',
-    'Next.js web development',
-    'React web development agency',
     'mobile app development India',
+    'Next.js web development India',
+    'React web development agency',
     'UI UX design agency India',
-    'startup website development',
+    'startup website development India',
     'affordable web design India',
+    'e-commerce website development India',
+    'custom website design India',
   ],
   authors:   [{ name: 'Bloomstack', url: SITE_URL }],
   creator:   'Bloomstack',
@@ -69,9 +73,9 @@ export const metadata: Metadata = {
     type:     'website',
     url:      SITE_URL,
     siteName: 'Bloomstack',
-    title:    'Bloomstack | Web Design & Development Agency in Bhubaneswar',
+    title:    'Bloomstack | Best Web Design & App Development Agency in India',
     description:
-      'Transform your brand with Bloomstack. High-performance websites, mobile apps, and UI/UX design for businesses in India and worldwide.',
+      'Bloomstack is one of the best web design and app development agencies in India. High-performance websites, mobile apps, and UI/UX design for startups and businesses across India and worldwide.',
     locale: 'en_IN',
     images: [
       {
@@ -85,8 +89,8 @@ export const metadata: Metadata = {
 
   twitter: {
     card:        'summary_large_image',
-    title:       'Bloomstack | Web Design & Development Agency',
-    description: 'Bloomstack builds stunning websites, e-commerce stores, and apps for businesses across India and worldwide.',
+    title:       'Bloomstack | Best Web Design & App Development Agency India',
+    description: 'Bloomstack — one of the best web design and app development agencies in India. Stunning websites, e-commerce stores, and mobile apps for businesses worldwide.',
     images:      ['/images/og-image.png'],
     creator:     '@bloomstack',
     site:        '@bloomstack',
@@ -137,7 +141,7 @@ const jsonLd = {
       },
       image: `${SITE_URL}/images/og-image.png`,
       description:
-        'Bloomstack is a web design and development agency based in Bhubaneswar, India. We build stunning websites, portfolios, e-commerce stores, and apps for businesses across India and worldwide.',
+        'Bloomstack is one of the best web design and app development agencies in India, based in Bhubaneswar, Odisha. We build stunning websites, mobile apps, e-commerce stores, and UI/UX designs for startups and businesses across India and worldwide.',
       foundingDate: '2021',
       numberOfEmployees: { '@type': 'QuantitativeValue', value: 3 },
       address: {
